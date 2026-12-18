@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+*.log
+*.bak
+atoma_auth.dat
+state.json
+targets.json
+alerts.json
+profiles.json
+snapshot.path
+master_items_cache.json
+Darktide_Magaza.html
+unknown-weapons.json

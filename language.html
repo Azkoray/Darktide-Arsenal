@@ -1,0 +1,73 @@
+<style>
+#sound-menu{position:fixed;z-index:130;width:min(288px,calc(100vw - 20px));box-sizing:border-box;background:var(--panel);border:1px solid var(--border-hi);box-shadow:0 10px 26px #000a;border-radius:7px;padding:14px;color:var(--text);font-size:12px;overflow:auto;white-space:normal}
+#sound-menu label{display:flex;align-items:center;gap:9px;cursor:pointer}
+#sound-menu output{margin-left:auto;color:var(--gold);font:11px var(--mono)}
+#sound-menu input{accent-color:var(--gold);cursor:pointer;margin:0;flex:none}
+#sound-menu input[type=range]{display:block;width:100%;height:22px;margin:5px 0 10px;padding:0}
+#sound-menu input:disabled{opacity:.45;cursor:default}
+#sound-menu label:last-child{padding-top:11px;border-top:1px solid var(--border)}
+.language{position:relative;flex:none}
+.language svg{width:23px;height:15px;border-radius:2px;box-shadow:0 0 0 1px #ffffff25;filter:saturate(.82)}
+.language button{display:flex;align-items:center;gap:7px}
+#lang-switch{font:600 11px var(--mono);letter-spacing:.04em;padding:6px 9px}
+#lang-list{position:absolute;top:calc(100% + 6px);right:0;background:var(--panel);padding:4px;border:1px solid var(--border-hi);box-shadow:0 10px 24px #0009;border-radius:6px;min-width:min(236px,calc(100vw - 16px));overflow:auto;overscroll-behavior:contain;z-index:120;max-height:60vh}
+#lang-list button{width:100%;background:none;border:0;color:var(--text);padding:9px;cursor:pointer;font:inherit;border-radius:3px}
+#lang-list button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--gold-bg);color:var(--gold)}
+#lang-list small{margin-left:auto;font-family:var(--mono)}
+.top-actions{max-width:100%}
+.brand>div,.modal-body>*{min-width:0}
+.tbl-wrap tr.row-click td:last-child{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.35;text-wrap:balance;padding-inline:7px 12px}
+#roll-mode{font-size:12px;padding:5px 8px;max-width:100%;color-scheme:dark}
+#roll-mode option{background:var(--panel);color:var(--text)}
+#dock-targets .panel-head{padding:9px 10px;gap:6px}
+#dock-targets .head-left{gap:5px}
+.site-footer{font-family:inherit;font-size:12px;line-height:1.5;letter-spacing:normal;color:var(--muted)}
+@media(max-width:760px){.topbar{position:relative}.topbar-inner{padding:10px 12px;gap:9px}.top-actions{gap:6px}.language{margin-left:auto}.modal-body{padding:10px}.modal-foot{position:static}.tgt-row,.tgt-meta,.step-row,.task-row{flex-wrap:wrap;overflow-wrap:anywhere}.modal{overflow-wrap:anywhere}.form-grid{grid-template-columns:minmax(0,1fr)}.field select{max-width:100%}.brand-logo{width:24px}.brand{gap:7px}.brand-meta{white-space:normal;flex-wrap:wrap}}
+.alert-filter{font-size:11.5px;line-height:1.4}
+.alert-filter input{margin:0;flex:none}
+.upgrade-mark{color:#86cca3;font-size:15px;font-weight:700;line-height:1;cursor:help}
+#lang-list button{white-space:nowrap}
+#lang-list svg{flex:none}
+.topbar-inner,.panel-head,#dock-targets .head-left{flex-wrap:wrap}
+.top-actions{min-width:0}
+.tbl-wrap tr.row-click td:last-child{hyphens:auto}
+@media(max-width:760px){.seg{flex-wrap:wrap}.seg-btn{max-width:100%}}
+#mod-status{cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted #687484;text-underline-offset:3px}
+#mod-status::after{content:" ▾";color:var(--gold)}
+#mod-status[aria-expanded="true"]::after{content:" ▴"}
+#sync-card{position:fixed;z-index:250;width:min(348px,94vw);max-height:min(68vh,480px);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;background:#11161efd;border:1px solid #57492d;border-radius:6px;box-shadow:0 8px 28px #0009;padding:11px 14px;font-size:12px;color:var(--muted)}
+#sync-card .inventory-details{margin-top:8px;padding-top:4px}
+#sync-summary>div{display:flex;justify-content:space-between;align-items:center;gap:9px;padding-block:3px}
+#sync-card b{color:var(--text);font:11px var(--mono)}
+#sync-card .incomplete{color:var(--gold)}
+#setup-guide:not([hidden]){display:flex;gap:8px 18px;flex-wrap:wrap;padding:11px 14px;margin:10px 0;background:var(--panel);border:1px solid var(--border);font-size:12px;border-radius:6px;color:var(--muted)}
+#setup-guide b{color:#86cebb}
+#setup-guide strong{color:var(--gold)}
+.interim-count{cursor:help;font:600 11px var(--mono);color:#a0e9be;background:#142c23;border:1px solid #36654d;border-radius:4px;padding:1px 4px;margin-left:2px}
+.dock-tgt-item>.mono{white-space:nowrap}
+.exchange-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:9px}
+.exchange-row .sec-lbl{margin:0}
+.exchange-row .btn{padding:4px 8px;font-size:11px}
+.new-tag{display:inline-block;color:#9cceba;font:600 10px var(--mono);margin-left:5px;letter-spacing:.03em;vertical-align:1px}
+.strip-dim .new-tag{color:var(--muted)}
+</style>
+<div class="language" translate="no">
+<button class="btn" id="lang-switch" type="button" aria-controls="lang-list" aria-expanded="false"></button>
+<div hidden id="lang-list">
+<button type="button" lang="en" data-lang="en"><svg aria-hidden="true" viewBox="0 0 39 26">
+<rect width="39" height="26" fill="#193769"/>
+<path d="M0 0L39 26M39 0L0 26" stroke="white" stroke-width="6"/><path d="M0 0L39 26M39 0L0 26" stroke="#ca243c" stroke-width="2.5"/>
+<path d="M20 0V26M0 13H39" stroke="white" stroke-width="9"/><path d="M20 0V26M0 13H39" stroke="#ca243c" stroke-width="5"/>
+<g style="clip-path:polygon(0 0,72% 0,28% 100%,0 100%)"><rect width="39" height="26" fill="#fff"/><path d="M0 1H39M0 5H39M0 9H39M0 13H39M0 17H39M0 21H39M0 25H39" stroke="#bb2139" stroke-width="2"/><rect width="16" height="14" fill="#263e78"/><path d="M2 3H15M2 7H15M2 11H15" stroke="white" stroke-width="2" stroke-dasharray="2 2"/></g><path d="M28 0L11 26" stroke="#fff"/></svg> English <small>ENG</small></button>
+<button type="button" lang="tr" data-lang="tr"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#e30a17"/><circle cx="14" cy="13" r="7" fill="white"/><circle cx="16" cy="13" r="5.6" fill="#e30a17"/><path fill="white" d="M20 13l7-2.5-4 6.3V9.2l4 6.3z"/></svg> Türkçe <small>TR</small></button>
+<button type="button" lang="de" data-lang="de"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#191919"/><path stroke="#d32c34" stroke-width="9" d="M0 13H39"/><path stroke="#ffce00" stroke-width="9" d="M0 22H39"/></svg> Deutsch <small>DE</small></button>
+<button type="button" lang="fr" data-lang="fr"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#ec3341"/><path fill="white" d="M13 0H26V26H13Z"/><path fill="#193991" d="M0 0H13V26H0Z"/></svg> Français <small>FR</small></button>
+<button type="button" lang="ru" data-lang="ru"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="white"/><path stroke="#224dba" stroke-width="9" d="M0 13H39"/><path stroke="#d83037" stroke-width="9" d="M0 22H39"/></svg> Русский <small>RU</small></button>
+<button type="button" lang="zh" data-lang="zh"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#de2921"/><path fill="#ffde00" d="M7 2L10 12L2 6H12L4 12Z M13 2h2v2h-2z M17 5h2v2h-2z M17 9h2v2h-2z M13 12h2v2h-2z"/></svg> 简体中文 <small>ZH</small></button>
+<button type="button" lang="es" data-lang="es"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#bc1728"/><path stroke="#ffca29" stroke-width="13" d="M0 13H39"/><path stroke="#99262d" stroke-width="4" d="M11 10V16"/></svg> Español <small>ES</small></button>
+<button type="button" lang="pt-BR" data-lang="pt-BR"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#009b3a"/><path fill="#ffdf00" d="M3 13L19.5 2L36 13L19.5 24Z"/><circle cx="19.5" cy="13" r="6" fill="#183589"/><path fill="none" stroke="white" d="M14 11Q20 11 25 15"/></svg> Português (Brasil) <small>PT-BR</small></button>
+<button type="button" lang="pl" data-lang="pl"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="white"/><path stroke="#dc143c" stroke-width="13" d="M0 19.5H39"/></svg> Polski <small>PL</small></button>
+<button type="button" lang="ja" data-lang="ja"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="white"/><circle cx="19.5" cy="13" r="7.8" fill="#bc002d"/></svg> 日本語 <small>JA</small></button>
+<button type="button" lang="ko" data-lang="ko"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="white"/><circle cx="19.5" cy="13" r="6.5" fill="#0047a0"/><path fill="#cd2e3a" d="M13 13a6.5 6.5 0 0 1 13 0a3.25 3.25 0 0 0-6.5 0a3.25 3.25 0 0 1-6.5 0"/><path stroke="black" stroke-dasharray="1 1" stroke-width="5" d="M5 9L10 3M29 3L34 9M5 17L10 23M29 23L34 17"/></svg> 한국어 <small>KO</small></button>
+<button type="button" lang="it" data-lang="it"><svg aria-hidden="true" viewBox="0 0 39 26"><rect width="39" height="26" fill="#cd212a"/><path fill="white" d="M13 0H26V26H13Z"/><path fill="#008c45" d="M0 0H13V26H0Z"/></svg> Italiano <small>IT</small></button>
+</div></div>

@@ -1,0 +1,941 @@
+{
+  "version": "1.14",
+  "mark_rules": [
+    {
+      "patterns": [
+        "novitiate blade and shield",
+        "novitiate blade & shield"
+      ],
+      "marks": [
+        "ia"
+      ],
+      "dumps": [
+        "Crowd Control"
+      ]
+    },
+    {
+      "patterns": [
+        "novitiate blade and shield",
+        "novitiate blade & shield"
+      ],
+      "marks": [
+        "iib"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "combat axe"
+      ],
+      "marks": [
+        "v"
+      ],
+      "dumps": [
+        "Cleave Targets"
+      ]
+    },
+    {
+      "patterns": [
+        "duelling sword",
+        "dueling sword"
+      ],
+      "marks": [
+        "v"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "heavy eviscerator"
+      ],
+      "marks": [
+        "xv"
+      ],
+      "dumps": [
+        "Cleave Targets"
+      ]
+    },
+    {
+      "patterns": [
+        "braced autogun"
+      ],
+      "marks": [
+        "viii"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "infantry autogun"
+      ],
+      "marks": [
+        "v",
+        "viii"
+      ],
+      "dumps": [
+        "Ammo"
+      ]
+    },
+    {
+      "patterns": [
+        "combat shotgun"
+      ],
+      "marks": [
+        "ix"
+      ],
+      "dumps": [
+        "Stability"
+      ]
+    },
+    {
+      "patterns": [
+        "crusher"
+      ],
+      "marks": [
+        "vii"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "spearhead boltgun"
+      ],
+      "marks": [
+        "iii"
+      ],
+      "dumps": [
+        "Stability"
+      ]
+    },
+    {
+      "patterns": [
+        "heavy stubber"
+      ],
+      "marks": [
+        "ii"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "patterns": [
+        "novitiate blade and shield",
+        "novitiate blade & shield"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "novitiate blade"
+      ],
+      "dumps": [
+        "Cleave Efficiency"
+      ]
+    },
+    {
+      "patterns": [
+        "mace of the righteous"
+      ],
+      "dumps": [
+        "Capacity"
+      ]
+    },
+    {
+      "patterns": [
+        "penitent eviscerator"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "condemnor stakethrower",
+        "stakethrower",
+        "stake thrower"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "hand flamer"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "paired transonic blades",
+        "transonic blades"
+      ],
+      "dumps": [
+        "Cleave Efficiency"
+      ]
+    },
+    {
+      "patterns": [
+        "mechanicus power sword"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "arc maul"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "galvanic rifle"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "arc rifle"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "phosphor blast pistol"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "shivs",
+        "improvised shivs"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "crowbar"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "bone saw"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "dual stub pistols",
+        "dual stub"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "dual autopistols"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "needle pistol"
+      ],
+      "dumps": [
+        "Damage",
+        "Stopping Power"
+      ]
+    },
+    {
+      "patterns": [
+        "suppression shield",
+        "shock maul and suppression shield"
+      ],
+      "dumps": [
+        "Power Output"
+      ]
+    },
+    {
+      "patterns": [
+        "arbites shock maul"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "riot shield",
+        "shotpistol",
+        "riot shield"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "exterminator shotgun"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "slab shield",
+        "battle maul & slab shield"
+      ],
+      "dumps": [
+        "Cleave Damage",
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "pickaxe"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "bully club"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "power maul"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "cleaver"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "latrine shovel"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "kickback"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "rumbler"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "twin-linked heavy stubber",
+        "twin linked heavy stubber"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "ripper gun"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "grenadier gauntlet"
+      ],
+      "dumps": [
+        "Melee Damage"
+      ]
+    },
+    {
+      "patterns": [
+        "blaze force greatsword",
+        "force greatsword"
+      ],
+      "dumps": [
+        "Warp Resistance"
+      ]
+    },
+    {
+      "patterns": [
+        "blaze force sword",
+        "force sword"
+      ],
+      "dumps": [
+        "Warp Resistance"
+      ]
+    },
+    {
+      "patterns": [
+        "inferno force staff",
+        "purgatus"
+      ],
+      "dumps": [
+        "Warp Resistance",
+        "Damage"
+      ]
+    },
+    {
+      "patterns": [
+        "voidstrike force staff"
+      ],
+      "dumps": [
+        "Warp Resistance",
+        "Blast Radius"
+      ]
+    },
+    {
+      "patterns": [
+        "heavy eviscerator",
+        "eviscerator"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "relic blade"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "purgation flamer",
+        "flamer"
+      ],
+      "dumps": [
+        "Damage"
+      ]
+    },
+    {
+      "patterns": [
+        "thunder hammer"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "crusher",
+        "indignatus crusher"
+      ],
+      "dumps": [
+        "Power Output"
+      ]
+    },
+    {
+      "patterns": [
+        "sapper shovel"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "power sword"
+      ],
+      "dumps": [
+        "Mobility",
+        "Cleave Targets"
+      ]
+    },
+    {
+      "patterns": [
+        "helbore lasgun"
+      ],
+      "dumps": [
+        "Stability",
+        "Ammo"
+      ]
+    },
+    {
+      "patterns": [
+        "combat blade"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "duelling sword",
+        "dueling sword"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "combat axe"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "tactical axe"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "devil's claw"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "assault chainsword",
+        "chainsword"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "assault chainaxe",
+        "chainaxe"
+      ],
+      "dumps": [
+        "Mobility",
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "shock maul"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "power falchion"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "heavy sword"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "infantry autogun"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "vigilant autogun",
+        "headhunter autogun"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "braced autogun"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "infantry lasgun"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "recon lasgun"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "heavy laspistol"
+      ],
+      "dumps": [
+        "Stability"
+      ]
+    },
+    {
+      "patterns": [
+        "laspistol"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "quickdraw stub revolver",
+        "stub revolver"
+      ],
+      "dumps": [
+        "Reload Speed",
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "double-barrelled shotgun",
+        "double-barreled shotgun",
+        "assault shotgun",
+        "double barrel shotgun"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "combat shotgun"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "spearhead boltgun",
+        "boltgun"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "bolt pistol"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "shredder autopistol",
+        "autopistol"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "plasma gun"
+      ],
+      "dumps": [
+        "Charge Rate"
+      ]
+    },
+    {
+      "patterns": [
+        "meltagun"
+      ],
+      "dumps": [
+        "Collateral"
+      ]
+    },
+    {
+      "patterns": [
+        "cruncher",
+        "ogryn two-handed hammer"
+      ],
+      "dumps": [
+        "Defences"
+      ]
+    },
+    {
+      "patterns": [
+        "thugshot"
+      ],
+      "dumps": [
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "huntsman's shotgun",
+        "huntsman shotgun"
+      ],
+      "dumps": [
+        "Stability",
+        "Mobility"
+      ]
+    },
+    {
+      "patterns": [
+        "heavy stubber"
+      ],
+      "dumps": [
+        "Range"
+      ]
+    },
+    {
+      "patterns": [
+        "voidblast force staff",
+        "trauma force staff"
+      ],
+      "dumps": [
+        "Warp Resistance"
+      ]
+    },
+    {
+      "patterns": [
+        "electrokinetic force staff",
+        "surge force staff"
+      ],
+      "dumps": [
+        "Quell Speed",
+        "Warp Resistance"
+      ]
+    }
+  ],
+  "sources": [
+    "https://docs.google.com/spreadsheets/d/1ftJZuivw8sX-W1kXbJKl8W8aX7m9dFZYQ07jEGCymWs/edit?usp=sharing",
+    "https://docs.google.com/spreadsheets/d/1ftJZuivw8sX-W1kXbJKl8W8aX7m9dFZYQ07jEGCymWs/edit?gid=1124285267",
+    "https://github.com/hummat/BetterBots/blob/main/docs/bot/profile-authoring-reference.md",
+    "https://github.com/Backup158/darktide_extended_weapon_customization_BaH"
+  ],
+  "items": {
+    "content/items/weapons/player/melee/chainaxe_p1_m1": "Orestes Mk IV Assault Chainaxe",
+    "content/items/weapons/player/melee/chainaxe_p1_m2": "Orestes Mk XII Assault Chainaxe",
+    "content/items/weapons/player/melee/chainsword_2h_p1_m1": "Tigrus Mk III Heavy Eviscerator",
+    "content/items/weapons/player/melee/chainsword_2h_p1_m2": "Tigrus Mk XV Heavy Eviscerator",
+    "content/items/weapons/player/melee/chainsword_2h_p2_m1": "Penitent Eviscerator Gloriana MkIII",
+    "content/items/weapons/player/melee/chainsword_p1_m1": "Cadia Mk IV Assault Chainsword",
+    "content/items/weapons/player/melee/chainsword_p1_m2": "Cadia Mk XIIIg Assault Chainsword",
+    "content/items/weapons/player/melee/combataxe_p1_m1": "Rashad Mk III Combat Axe",
+    "content/items/weapons/player/melee/combataxe_p1_m2": "Antax Mk V Combat Axe",
+    "content/items/weapons/player/melee/combataxe_p1_m3": "Achlys Mk VIII Combat Axe",
+    "content/items/weapons/player/melee/combataxe_p2_m1": "Atrox Mk II Tactical Axe",
+    "content/items/weapons/player/melee/combataxe_p2_m2": "Atrox Mk IV Tactical Axe",
+    "content/items/weapons/player/melee/combataxe_p2_m3": "Atrox Mk VII Tactical Axe",
+    "content/items/weapons/player/melee/combataxe_p3_m1": "Munitorum Mk I Sapper Shovel",
+    "content/items/weapons/player/melee/combataxe_p3_m2": "Munitorum Mk III Sapper Shovel",
+    "content/items/weapons/player/melee/combataxe_p3_m3": "Munitorum Mk VII Sapper Shovel",
+    "content/items/weapons/player/melee/combatknife_p1_m1": "Catachan Mk III Combat Blade",
+    "content/items/weapons/player/melee/combatknife_p1_m2": "Catachan Mk VI Combat Blade",
+    "content/items/weapons/player/melee/combatsword_p1_m1": "Catachan Mk I \"Devil's Claw\" Sword",
+    "content/items/weapons/player/melee/combatsword_p1_m2": "Catachan Mk IV \"Devil's Claw\" Sword",
+    "content/items/weapons/player/melee/combatsword_p1_m3": "Catachan Mk VII \"Devil's Claw\" Sword",
+    "content/items/weapons/player/melee/combatsword_p2_m1": "Turtolsky Mk VI Heavy Sword",
+    "content/items/weapons/player/melee/combatsword_p2_m2": "Turtolsky Mk VII Heavy Sword",
+    "content/items/weapons/player/melee/combatsword_p2_m3": "Turtolsky Mk IX Heavy Sword",
+    "content/items/weapons/player/melee/combatsword_p3_m1": "Maccabian Mk II Duelling Sword",
+    "content/items/weapons/player/melee/combatsword_p3_m2": "Maccabian Mk IV Duelling Sword",
+    "content/items/weapons/player/melee/combatsword_p3_m3": "Maccabian Mk V Duelling Sword",
+    "content/items/weapons/player/melee/combatsword_p4_m1": "Novitiate Blade Crucis Mk I",
+    "content/items/weapons/player/melee/combatsword_p4_m2": "Novitiate Blade Crucis Mk II",
+    "content/items/weapons/player/melee/combatsword_shield_p1_m1": "Novitiate Blade and Shield Hallowed MkIa",
+    "content/items/weapons/player/melee/combatsword_shield_p1_m2": "Novitiate Blade and Shield Hallowed MkIIb",
+    "content/items/weapons/player/melee/crowbar_p1_m1": "Enginseer's Mk VI Crowbar",
+    "content/items/weapons/player/melee/dual_shivs_p1_m1": "Improvised Mk I Shivs",
+    "content/items/weapons/player/melee/dual_shivs_p1_m2": "Improvised Mk III Shivs",
+    "content/items/weapons/player/melee/forcesword_2h_p1_m1": "Covenant Mk VI Blaze Force Greatsword",
+    "content/items/weapons/player/melee/forcesword_2h_p1_m2": "Covenant Mk VIII Blaze Force Greatsword",
+    "content/items/weapons/player/melee/forcesword_p1_m1": "Obscurus Mk II Blaze Force Sword",
+    "content/items/weapons/player/melee/forcesword_p1_m2": "Deimos Mk IV Blaze Force Sword",
+    "content/items/weapons/player/melee/forcesword_p1_m3": "Illisi Mk V Blaze Force Sword",
+    "content/items/weapons/player/melee/maul_2h_p1_m1": "Mace of the Righteous Sanctified MkII",
+    "content/items/weapons/player/melee/ogryn_club_p1_m1": "Brute-Brainer Mk III Latrine Shovel",
+    "content/items/weapons/player/melee/ogryn_club_p1_m2": "Brute-Brainer Mk XIX Latrine Shovel",
+    "content/items/weapons/player/melee/ogryn_club_p1_m3": "Brute-Brainer Mk V Latrine Shovel",
+    "content/items/weapons/player/melee/ogryn_club_p2_m1": "\"Brunt Special\" Mk I Bully Club",
+    "content/items/weapons/player/melee/ogryn_club_p2_m2": "\"Brunt's Pride\" Mk II Bully Club",
+    "content/items/weapons/player/melee/ogryn_club_p2_m3": "\"Brunt's Basher\" Mk IIIb Bully Club",
+    "content/items/weapons/player/melee/ogryn_combatblade_p1_m1": "Krourk Mk VI Cleaver",
+    "content/items/weapons/player/melee/ogryn_combatblade_p1_m2": "Bull Butcher Mk III Cleaver",
+    "content/items/weapons/player/melee/ogryn_combatblade_p1_m3": "Krourk Mk IV Cleaver",
+    "content/items/weapons/player/melee/ogryn_hammer_2h_p1_m1": "Krourk Mk IIa Cruncher",
+    "content/items/weapons/player/melee/ogryn_pickaxe_2h_p1_m1": "Branx Mk Ia Delver's Pickaxe",
+    "content/items/weapons/player/melee/ogryn_pickaxe_2h_p1_m2": "Borovian Mk III Delver's Pickaxe",
+    "content/items/weapons/player/melee/ogryn_pickaxe_2h_p1_m3": "Karsolas Mk II Delver's Pickaxe",
+    "content/items/weapons/player/melee/ogryn_powermaul_p1_m1": "Achlys Mk I Power Maul",
+    "content/items/weapons/player/melee/ogryn_powermaul_slabshield_p1_m1": "Orox Mk II & Mk III Battle Maul & Slab Shield",
+    "content/items/weapons/player/melee/ogryn_powermaul_slabshield_p1_m2": "Gromm Mk I Battle Maul and Mk V Slab Shield",
+    "content/items/weapons/player/melee/powermaul_2h_p1_m1": "Indignatus Mk IVe Crusher",
+    "content/items/weapons/player/melee/powermaul_2h_p1_m2": "Crusher Krourk Mk VII",
+    "content/items/weapons/player/melee/powermaul_p1_m1": "Agni Mk Ia Shock Maul",
+    "content/items/weapons/player/melee/powermaul_p1_m2": "Munitorum Mk III Shock Maul",
+    "content/items/weapons/player/melee/powermaul_p2_m1": "Branx Mk III Arbites Shock Maul",
+    "content/items/weapons/player/melee/powermaul_p3_m1": "Arc Maul Branx Mk III",
+    "content/items/weapons/player/melee/powermaul_shield_p1_m1": "Branx Mk VI Shock Maul and Suppression Shield",
+    "content/items/weapons/player/melee/powermaul_shield_p1_m2": "Branx Mk XI Shock Maul and Suppression Shield",
+    "content/items/weapons/player/melee/powersword_2h_p1_m1": "Munitorum Mk X Relic Blade",
+    "content/items/weapons/player/melee/powersword_2h_p1_m2": "Munitorum Mk II Relic Blade",
+    "content/items/weapons/player/melee/powersword_p1_m1": "Scandar Mk III Power Sword",
+    "content/items/weapons/player/melee/powersword_p1_m2": "Achlys Mk VI Power Sword",
+    "content/items/weapons/player/melee/powersword_p2_m1": "Aridin Mk I Power Falchion",
+    "content/items/weapons/player/melee/powersword_p2_m2": "Lawbringer Mk IIb Power Falchion",
+    "content/items/weapons/player/melee/powersword_p3_m1": "Mechanicus Power Sword Branx Mk VI",
+    "content/items/weapons/player/melee/saw_p1_m1": "Chirurgeon's Mk IV Bone Saw",
+    "content/items/weapons/player/melee/thunderhammer_2h_p1_m1": "Crucis Mk II Thunder Hammer",
+    "content/items/weapons/player/melee/thunderhammer_2h_p1_m2": "Ironhelm Mk IV Thunder Hammer",
+    "content/items/weapons/player/melee/transonic_sword_transonic_knife_p1_m1": "Paired Transonic Blades Branx Mk XI",
+    "content/items/weapons/player/ranged/arc_rifle_p1_m1": "Arc Rifle Branx Mk IV",
+    "content/items/weapons/player/ranged/autogun_p1_m1": "Agripinaa Mk I Infantry Autogun",
+    "content/items/weapons/player/ranged/autogun_p1_m2": "Vraks Mk V Infantry Autogun",
+    "content/items/weapons/player/ranged/autogun_p1_m3": "Columnus Mk VIII Infantry Autogun",
+    "content/items/weapons/player/ranged/autogun_p2_m1": "Vraks Mk II Braced Autogun",
+    "content/items/weapons/player/ranged/autogun_p2_m2": "Graia Mk IV Braced Autogun",
+    "content/items/weapons/player/ranged/autogun_p2_m3": "Agripinaa Mk VIII Braced Autogun",
+    "content/items/weapons/player/ranged/autogun_p3_m1": "Columnus Mk III Vigilant Autogun",
+    "content/items/weapons/player/ranged/autogun_p3_m2": "Graia Mk VII Vigilant Autogun",
+    "content/items/weapons/player/ranged/autogun_p3_m3": "Agripinaa Mk IX Vigilant Autogun",
+    "content/items/weapons/player/ranged/autopistol_p1_m1": "Ius Mk IV Shredder Autopistol",
+    "content/items/weapons/player/ranged/bolter_p1_m1": "Locke Mk IIb Spearhead Boltgun",
+    "content/items/weapons/player/ranged/bolter_p1_m2": "Locke Mk III Spearhead Boltgun",
+    "content/items/weapons/player/ranged/boltpistol_p1_m1": "Godwyn-Branx Mk IV Bolt Pistol",
+    "content/items/weapons/player/ranged/boltpistol_p1_m2": "Godwyn-Branx Mk VI Bolt Pistol",
+    "content/items/weapons/player/ranged/crossbow_p1_m1": "Condemnor Stakethrower Banisher Mk VII",
+    "content/items/weapons/player/ranged/dual_autopistols_p1_m1": "Branx MkIII Dual Autopistols",
+    "content/items/weapons/player/ranged/dual_stubpistols_p1_m1": "Branx MkVIII Dual Stub Pistols",
+    "content/items/weapons/player/ranged/flamer_p1_m1": "Artemia Mk III Purgation Flamer",
+    "content/items/weapons/player/ranged/flamer_pistol_p1_m1": "Hand Flamer Purgatus MkIV",
+    "content/items/weapons/player/ranged/forcestaff_p1_m1": "Equinox Mk III Voidblast Force Staff",
+    "content/items/weapons/player/ranged/forcestaff_p2_m1": "Rifthaven Mk II Inferno Force Staff",
+    "content/items/weapons/player/ranged/forcestaff_p3_m1": "Nomanus Mk VI Electrokinetic Force Staff",
+    "content/items/weapons/player/ranged/forcestaff_p4_m1": "Equinox Mk IV Voidstrike Force Staff",
+    "content/items/weapons/player/ranged/galvanic_rifle_p1_m1": "Galvanic Rifle Branx Mk CV",
+    "content/items/weapons/player/ranged/lasgun_p1_m1": "Kantrael Mk VII Infantry Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p1_m2": "Kantrael Mk IIb Infantry Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p1_m3": "Kantrael Mk IX Infantry Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p2_m1": "Lucius MK IIIa Helbore Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p2_m2": "Lucius MK V Helbore Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p2_m3": "Lucius Mk IV Helbore Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p3_m1": "Accatran Mk VIc Recon Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p3_m2": "Accatran Mk XII Recon Lasgun",
+    "content/items/weapons/player/ranged/lasgun_p3_m3": "Accatran Mk XIV Recon Lasgun",
+    "content/items/weapons/player/ranged/laspistol_p1_m1": "Accatran MG Mk II Heavy Laspistol",
+    "content/items/weapons/player/ranged/laspistol_p1_m3": "Kantrael Mk X Heavy Laspistol",
+    "content/items/weapons/player/ranged/meltagun_p1_m1": "Meltagun Kantrael MkIb",
+    "content/items/weapons/player/ranged/needlepistol_p1_m1": "Branx MkVI Needle Pistol",
+    "content/items/weapons/player/ranged/needlepistol_p1_m2": "Branx MKII Needle Pistol",
+    "content/items/weapons/player/ranged/ogryn_gauntlet_p1_m1": "Blastoom Mk III Grenadier Gauntlet",
+    "content/items/weapons/player/ranged/ogryn_heavystubber_p1_m1": "Krourk Mk V Twin-Linked Heavy Stubber",
+    "content/items/weapons/player/ranged/ogryn_heavystubber_p1_m2": "Gorgonum Mk IV Twin-Linked Heavy Stubber",
+    "content/items/weapons/player/ranged/ogryn_heavystubber_p1_m3": "Achlys Mk VII Twin-Linked Heavy Stubber",
+    "content/items/weapons/player/ranged/ogryn_heavystubber_p2_m1": "Krourk Mk IIa Heavy Stubber",
+    "content/items/weapons/player/ranged/ogryn_heavystubber_p2_m2": "Gorgonum Mk IIIa Heavy Stubber",
+    "content/items/weapons/player/ranged/ogryn_heavystubber_p2_m3": "Achlys Mk II Heavy Stubber",
+    "content/items/weapons/player/ranged/ogryn_rippergun_p1_m1": "Foe-Rend Mk II Ripper Gun",
+    "content/items/weapons/player/ranged/ogryn_rippergun_p1_m2": "Foe-Rend Mk V Ripper Gun",
+    "content/items/weapons/player/ranged/ogryn_rippergun_p1_m3": "Foe-Rend Mk VI Ripper Gun",
+    "content/items/weapons/player/ranged/ogryn_thumper_p1_m1": "Lorenz Mk V Kickback",
+    "content/items/weapons/player/ranged/ogryn_thumper_p1_m2": "Lorenz Mk VI Rumbler",
+    "content/items/weapons/player/ranged/ogryn_thumper_p1_m3": "Lorenz Mk VII Thugshot",
+    "content/items/weapons/player/ranged/phosphor_pistol_p1_m1": "Phosphor Blast Pistol Branx Mk XI",
+    "content/items/weapons/player/ranged/plasmagun_p1_m1": "M35 Magnacore Mk II Plasma Gun",
+    "content/items/weapons/player/ranged/plasmagun_p1_m2": "Plasma Gun M35 Magnacore Mk III",
+    "content/items/weapons/player/ranged/shotgun_p1_m1": "Zarona Mk VI Combat Shotgun",
+    "content/items/weapons/player/ranged/shotgun_p1_m2": "Agripinaa Mk VII Combat Shotgun",
+    "content/items/weapons/player/ranged/shotgun_p1_m3": "Accatran Mk IX Combat Shotgun",
+    "content/items/weapons/player/ranged/shotgun_p2_m1": "Crucis Mk XI Double-Barrelled Shotgun",
+    "content/items/weapons/player/ranged/shotgun_p2_m3": "Double-Barrelled Shotgun Mk III",
+    "content/items/weapons/player/ranged/shotgun_p3_m1": "Accatran Mk III Huntsman's Shotgun",
+    "content/items/weapons/player/ranged/shotgun_p4_m1": "Exaction Mk III Exterminator Shotgun",
+    "content/items/weapons/player/ranged/shotgun_p4_m2": "Exaction Mk VIII Exterminator Shotgun",
+    "content/items/weapons/player/ranged/shotpistol_shield_p1_m1": "Judgement Mk IV Subductor Shotpistol and Riot Shield",
+    "content/items/weapons/player/ranged/stubrevolver_p1_m1": "Zarona Mk IIa Quickdraw Stub Revolver",
+    "content/items/weapons/player/ranged/stubrevolver_p1_m2": "Agripinaa Mk XIV Quickdraw Stub Revolver"
+  },
+  "auxiliary": {
+    "content/items/weapons/player/dauntless_syringe_p1_m1": "Dauntless Syringe mk 1",
+    "content/items/weapons/player/melee/assault_shield_p1_m1": "Assault Shield mk 1",
+    "content/items/weapons/player/melee/blessed_shield_p1_m1": "Blessed Shield mk 1",
+    "content/items/weapons/player/melee/blessed_shield_p1_m2": "Blessed Shield mk 2",
+    "content/items/weapons/player/melee/transonic_claw_p1_m1": "Transonic Claw Mk I",
+    "content/items/weapons/player/melee/transonic_knife_p1_m1": "Transonic Knife Mk I",
+    "content/items/weapons/player/melee/transonic_sword_p1_m1": "Transonic Sword Mk I",
+    "content/items/weapons/player/ranged/autopistol_compact_p1_m1": "DEV WIP",
+    "content/items/weapons/player/ranged/stub_pistol_p1_m1": "DEV WIP"
+  }
+}

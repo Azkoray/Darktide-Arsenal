@@ -1,0 +1,209 @@
+Eşya Hedefleri|Item Targets
+Hedeflenen Eşyalar|Target Items
+Hedef Eşya|Target Item
+Hedef Eşleşmeleri|Target Matches
+Hedef Eşleşmeleri:|Target Matches:
+Bu rotasyonda hedefinle eşleşen yeni parça yok.|No new matches this rotation.
+Eşleşme olduğunda bildirim alırsın.|You'll be notified when an item matches.
+Satıra tıklayarak 5 stat dağılımını görebilirsin|Select a row to inspect its stats
+Neden Alınır?|Reason
+Son tarama:|Last scan:
+Kaynak:|Source:
+Oyun modu:|Game mod:
+Kontrol ediliyor|Checking
+Kontrol ediliyor...|Checking…
+Başarılı tarama|Scan successful
+Tarama durumu uyarısı|Scan warning
+Oyun modundan düzenli sinyal bekleniyor|Waiting for the game mod
+Oyun modundan güncel sinyal alınıyor|Receiving updates from the game mod
+Oyun kapalı olabilir veya moddan güncel sinyal alınamıyor|Game closed or mod signal unavailable
+Web API (Canlı Tarama)|Web API (Live)
+Web API (Kısmi Tarama)|Web API (Partial)
+Oyun Modu (Güncel)|Game mod (Live)
+Oyun Modu (Kısmi Tarama)|Game mod (Partial)
+Oyun Modu (Son Kayıt)|Game mod (Saved)
+Bağlı|Connected
+Sinyal yok|No signal
+Bağlı değil|Disconnected
+Bağlan|Connect
+Bağlantı|Connection
+Otomatik Tarama|Auto Scan
+Otomatik Tarama: Açık|Auto Scan: On
+Otomatik Tarama: Kapalı|Auto Scan: Off
+Otomatik Tarama: Kısmi|Auto Scan: Partial
+Şimdi Tara|Scan Now
+Taranıyor...|Scanning…
+Ses efektleri|Sound effects
+Taktik ses efektlerini aç / kapat|Toggle sound effects
+Bildirim sesi açık · Arayüz sesleri için tıkla|Alerts on · Click to enable interface sounds
+Çevrimdışı dosya açıldı. Tüm kontroller için canlı paneli aç.|Offline view. Open the live panel for all controls.
+Canlı Panele Geç|Open live panel
+Tümü|All
+MAĞAZA|STORE
+Mağaza|Store
+TÜR|TYPE
+Hızlı Filtre|Quick filter
+Eşya türü|Item type
+Eksik|Shortfall
+Yakın|Melee
+Uzak|Ranged
+Filtreleri Temizle|Clear Filters
+Silah, curio veya stat ara...|Search weapon, curio or stat…
+Sarı:|Gold:
+Kırmızı:|Red:
+Mavi:|Blue:
+Önerilen Dump (|Recommended Dump (
+Lila:|Lilac:
+Alternatif Dump|Alternative Dump
+Soluk: Envanterde / Diğer|Dim: Owned / Other
+Eşya Detayları|Item Details
+Satır seç|Select a row
+Yönet|Manage
+Son Senkronizasyon|Last Sync
+Eşya Hedeflerini Yönet|Manage Item Targets
+Kapat|Close
+Çevrimdışı dosyadasın. Düzenlemek için canlı paneli aç:|Open the live panel to edit targets:
+Hedeflenen Eşyalar (|Target Items (
+Yeni Hedef Ekle|Add Target
+Silah Hedefi|Weapon
+Curio Hedefi|Curio
+Sınıf|Class
+Silah|Weapon
+Dump Stat (%60)|Dump Stat (60%)
+Mark Filtresi (Opsiyonel)|Mark (optional)
+Tümü (örn: Mk X, Mk IV)|Any (e.g. Mk X, Mk IV)
+Kısa Not (Opsiyonel)|Note (optional)
+örn: Yakın dövüş|e.g. Melee
+örn: Dayanıklılık|e.g. Stamina
++ Listeye Ekle|+ Add to List
+Curio Özelliği|Curio Stat
+Envanterde Kaç Adet Olsun?|Desired Quantity
+Kaydedince hedefler güncellenir ve mağaza otomatik taranır.|Saving updates targets and scans the stores.
+Kaydet & Uygula|Save & Apply
+Hesap|Account
+Access Kalan|Access remaining
+Refresh Kalan|Refresh remaining
+Doldu|Expired
+Saatlik Mağaza Taraması|Hourly Store Scan
+Her saat :01 geçe tüm operatörlerin Armoury & Melk mağazalarını tarar.|Scans Armoury and Melk for all characters at one minute past the hour.
+Sonraki:|Next:
+Görev Zamanlayıcı durumu canlı okunur.|Live schedule status
+Durum Yükleniyor...|Loading…
+AKTİF|ON
+KAPALI|OFF
+HEDEF|TARGET
+HEDEF CURIO|TARGET CURIO
+DİĞER|OTHER
+BELİRSİZ|UNRATED
+AŞIRI NADİR|ULTRA RARE
+NADİR GR|RARE GR
+Durum|Status
+Eşya|Item
+Dump / Ana Stat|Dump / Main Stat
+Fiyat|Price
+Not|Note
+Not:|Note:
+Dump: silahın düşük tutulan özelliği. Curio için ana özellik gösterilir.|Dump stat for weapons or main stat for curios.
+Dump, silahın düşük tutulan özelliğidir; curio için ana özellik gösterilir.|Dump stat for weapons or main stat for curios.
+5 stat & Blessing detayını incele|Inspect stats and blessings
+5 stat dağılımını görmek için tıkla|Inspect stats
+Bu filtrede eşya yok.|No items match this filter.
+Fırsat çıkmayan sınıflar:|Classes without matches:
+Önerilen Dump|Recommended Dump
+Henüz değerlendirilmedi|Not rated yet
+Standart Curio|Standard Curio
+Geçici Curio|Interim Curio
+GEÇİCİ|INTERIM
+%17 gelene kadar|Until you find 17%
+%21 gelene kadar|Until you find 21%
+Envanterden Yüksek Roll|Better than owned
+✓ Envanterde Var|✓ Owned
+İncelemek için soldaki tablodan bir silaha veya Curio'ya tıkla.|Select a weapon or curio to inspect it.
+5 Stat (Mevcut → Max)|5 Stats (Current → Max)
+Bu eşya oyun içi mod taramasından geldiği için 5'li stat detayı mevcut değil — Web API taramasıyla görünür.|Stat details unavailable in this saved scan.
+Tüm karakterlerin envanter kaydı bekleniyor|Waiting for all inventory records
+Henüz aktif hedef yok.|No active targets.
+Henüz aktif hedef yok. Aşağıdan ekleyebilirsin.|No targets yet. Add one below.
+Sil|Remove
+Bu sınıf için doğrulanmış silah yok|No confirmed weapons for this class
+Kaydedilmemiş değişiklik var — 'Kaydet & Uygula' butonuna bas.|Unsaved changes. Select Save & Apply.
+Bu silah hedefi zaten listede mevcut.|Weapon already added.
+Bu Curio hedefi zaten listede mevcut.|Curio already added.
+Kaydediliyor ve mağazalar güncelleniyor...|Saving and refreshing stores…
+Kaydedilemedi|Save failed
+Kayıt yok|No record
+Yeni envanter kaydı|New inventory snapshot
+Son kaydedilen envanter kullanılıyor|Using last saved inventory
+Henüz envanter kaydı yok.|No inventory saved yet.
+Kısmi tarama|Partial scan
+Mağaza güncellendi|Store updated
+Otomatik mağaza taraması tamamlandı|Automatic store scan complete
+Tarama kısmen tamamlandı|Partial scan complete
+Tarama sırasında hata oluştu|Scan failed
+Güncel mağaza alınamadı; son kayıt gösteriliyor.|Store unavailable. Showing saved data.
+Oyun içi yıldızlar|In-game stars
+Karakter seviyesi|Character level
+Maç geçmişi|Match history
+Son kayıt|Last saved
+Oyun verisi bekleniyor|Waiting for game data
+Mağaza kaydı eski. Güncel teklifler için yeniden eşitle.|Saved offers have expired. Sync again to see the latest stock.
+Dump Stat (%60–62)|Dump Stat (60–62%)
+Bazı karakterler henüz eşitlenmedi.|Some characters haven't synced yet.
+Kodu Kopyala|Copy
+Kodu manuel seçip kopyalayabilirsin|Select and copy manually
+Doğrulama başarısız|Verification failed
+Hedefler kaydedildi. Mağaza güncellenemedi. Şimdi Tara ile tekrar dene.|Targets saved. Use Scan Now to retry the store refresh.
+Oturum bağlandı. Mağaza güncellenemedi. Şimdi Tara ile tekrar dene.|Connected. Use Scan Now to retry the store refresh.
+Hedef sayısı limiti aşıldı|Target limit reached
+Bağlantı: Süresi Doldu|Connection: Expired
+Değiştirilemedi|Update failed
+Oyun kaydı|Game snapshot
+5 Stat Dağılımı|5 Stats
+(Mevcut → Max 500 Potansiyel) • Toplam:|(Current → Max at 500) • Total:
+Nadirlik:|Rarity:
+Curio Detayı|Curio Details
+• Ana Stat:|• Main Stat:
+Envanter|Inventory
+Mağazadaki|In Store
+Karşılaştır|Compare
+Öneri|Suggestion
+Hedefe Ekle|Add Target
+Hedefe eklemek için kaydet.|Save to add this target.
+Curio Hedefi (16-17%)|Curio Target (16-17%)
+Curio Hedefi (20-21%)|Curio Target (20-21%)
+Oyun eşitlemesi açık|Game sync enabled
+Mağazalar güncelleniyor…|Refreshing stores…
+Bağlantı yenileniyor|Refreshing connection
+Bu işlem yalnızca kişisel panelde kullanılabilir.|This option is only available in the private panel.
+Hedef Ekle|Add Target
+Gösterilecek eşyalar|Items to show
+Önerilenler|Recommended
+God Roll’lar|God Rolls
+Curio’lar|Curios
+Hepsi|All
+Tüm sonuçlar için “Hepsi” seçeneğini kullan.|Select All to clear filters and see every offer.
+Otomatik tarama her saat başından bir dakika sonra yapılır.|Automatic scans run one minute past each hour.
+Mağaza verileri oyun açıkken güncellenir.|Store data updates while the game is running.
+Yalnızca hedef eşleşmelerini bildir|Notify only on target matches
+Bildirim ayarları kaydedilemedi|Could not save notification settings
+Aynı Mk’da daha yüksek potansiyel|Higher potential for the same Mk
+Hedef eşya bulundu|Target item found
+Ses efektleri ve bildirim sesi|Sound effects and notification audio
+Mint:|Mint:
+YENİ|NEW
+İncelenecek silahlar|Weapons to review
+Karakter seçimine geç|Open character selection
+İlk eşitleme bekleniyor|Waiting for first sync
+Kurulum dosyaları bulundu|Installation files found
+Yeni mağaza verisi bekleniyor|Waiting for new offers
+Dışa aktar|Export
+İçe aktar|Import
+Kişisel notlar hariç aktarıldı|Exported without personal notes
+Geçersiz hedef listesi|Invalid target list
+Yeni hedef yok|No new targets
+Bakiyeler|Balances
+Ses ayarları|Sound settings
+Mağaza bildirim sesi|Shop alert sound
+Görsel mağaza bildirimleri|Visual shop alerts
+Maksimum +3 Stamina|Max +3 Stamina
+Stamina doğrulanamadı|Stamina unverified
