@@ -19,9 +19,14 @@ import watcher
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PANEL_HOST = "127.0.0.1"
 PANEL_PORT = 47891
+if "--no-open" in sys.argv:
+    test_port = os.environ.get("ARSENAL_LOCAL_TEST_PORT", "")
+    if test_port.isdecimal() and 1024 <= int(test_port) <= 65535:
+        PANEL_PORT = int(test_port)
 PANEL_URL = f"http://{PANEL_HOST}:{PANEL_PORT}/"
 MOD_STATUS_PATH = os.path.join(os.path.dirname(watcher.SNAPSHOT_PATH), "account_tracker_status.json")
 LANG_PATH = os.path.join(os.path.dirname(watcher.SNAPSHOT_PATH), "arsenal_language.json")
+ARMOURY_SOUND = os.path.join(watcher.USER_DIR, "armoury-notification.mp3")
 LANG_CODES = frozenset("en tr de es fr it ja ko pl pt-BR ru zh".split())
 
 def panel_language():
@@ -94,9 +99,9 @@ def validate_targets_payload(obj):
 
 
 def valid_alert(key, value):
-    if key in ("sound", "effects", "visual", "only_targets"):
+    if key in ("sound", "visual", "only_targets"):
         return type(value) is bool
-    return key in ("effects_volume", "alert_volume") and type(value) is int and 0 <= value <= 100
+    return key == "alert_volume" and type(value) is int and 0 <= value <= 100
 
 
 class PanelState:
@@ -113,15 +118,14 @@ class PanelState:
         self.alert_path = os.path.join(os.path.dirname(watcher.STATE_PATH), "alerts.json")
         prefs = watcher.load_json_safe(self.alert_path)
         self.alerts = {k:v for k,v in prefs.items() if valid_alert(k,v)} if isinstance(prefs,dict) else {}
-        if "sound" in self.alerts:
-            self.alerts.setdefault("effects", self.alerts["sound"])
         self.start_scan = watcher.load_json_safe(watcher.STATE_PATH).get("last_auto_scan")
 
     def sound_for_scan(self, scan, info):
         # Called with sound_lock by the background worker and browser fallback.
         if not scan or scan != info.get("last_auto_scan") or scan == self.last_sound_scan:
             return True
-        if (not self.alerts.get("sound", True) or not self.alerts.get("alert_volume", 100) or
+        if (not os.path.isfile(ARMOURY_SOUND) or
+                not self.alerts.get("sound", True) or not self.alerts.get("alert_volume", 100) or
                 (self.alerts.get("only_targets") and not info.get("last_auto_matches"))):
             self.last_sound_scan = scan
             return True
@@ -150,18 +154,24 @@ def is_port_in_use(host, port):
 
 
 def play_notification_sound(volume):
-    import wave, io, array, winsound
-    try:
-        output = io.BytesIO()
-        with wave.open(os.path.join(BASE_DIR,"assets","arsenal-chime.wav"),"rb") as src:
-            samples = array.array("h",src.readframes(src.getnframes()))
-            with wave.open(output,"wb") as dest:
-                dest.setparams(src.getparams())
-                dest.writeframes(array.array("h",(int(x*volume/100) for x in samples)).tobytes())
-        winsound.PlaySound(output.getvalue(),winsound.SND_MEMORY)
-        return True
-    except (RuntimeError,OSError,wave.Error,EOFError):
+    """Use Windows playback so focused tabs and browser autoplay do not affect alerts."""
+    if os.name != "nt" or not os.path.isfile(ARMOURY_SOUND):
         return False
+    mci = ctypes.windll.winmm.mciSendStringW
+    alias = "arsenal_" + secrets.token_hex(8)
+    if mci(f'open "{ARMOURY_SOUND}" type mpegvideo alias {alias}', None, 0, None):
+        return False
+    if (mci(f"setaudio {alias} volume to {volume * 10}", None, 0, None)
+            or mci(f"play {alias}", None, 0, None)):
+        mci(f"close {alias}", None, 0, None)
+        return False
+    duration = ctypes.create_unicode_buffer(32)
+    result = mci(f"status {alias} length", duration, len(duration), None)
+    seconds = int(duration.value) / 1000 if not result and duration.value.isdecimal() else 10
+    timer = threading.Timer(min(60, seconds + 1), mci, args=(f"close {alias}", None, 0, None))
+    timer.daemon = True
+    timer.start()
+    return True
 
 
 def _monitor_alerts(state):
@@ -280,7 +290,7 @@ def make_handler(state):
                 self.wfile.write(svg)
                 return
 
-            if parsed.path in ("/assets/flank_left.jpg", "/assets/flank_right.jpg", "/assets/bg_wallpaper.jpg", "/assets/arsenal-chime.wav"):
+            if parsed.path in ("/assets/flank_left.jpg", "/assets/flank_right.jpg", "/assets/bg_wallpaper.jpg"):
                 fname = os.path.basename(parsed.path)
                 fpath = os.path.join(BASE_DIR, "assets", fname)
                 if not os.path.isfile(fpath):
@@ -289,7 +299,7 @@ def make_handler(state):
                 with open(fpath, "rb") as f:
                     img_bytes = f.read()
                 self.send_response(200)
-                self.send_header("Content-Type", "audio/wav" if fname.endswith(".wav") else "image/jpeg")
+                self.send_header("Content-Type", "image/jpeg")
                 self.send_header("Cache-Control", "public, max-age=86400")
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("Content-Length", str(len(img_bytes)))
@@ -397,6 +407,7 @@ def make_handler(state):
                     f"window.PANEL_TOKEN = {json.dumps(state.token)};"
                     f"window.ARSENAL_LANGUAGE = {json.dumps(panel_language())};"
                     f"window.ARSENAL_ALERTS = {json.dumps(state.alerts)};"
+                    f"window.ARSENAL_ARMOURY_SOUND = {json.dumps(os.path.isfile(ARMOURY_SOUND))};"
                     f"window.PANEL_DAEMON = {json.dumps(state.daemon)};"
                     f"window.SETUP_CHECKED = {json.dumps(globals().get('SETUP_CHECKED',False))};"
                     f"window.PANEL_URL = {json.dumps(PANEL_URL)};"
@@ -491,8 +502,6 @@ def make_handler(state):
                         raise ValueError()
                     with state.sound_lock:
                         prefs = {**state.alerts, **change}
-                        if "sound" in prefs:
-                            prefs.setdefault("effects", True)
                         watcher.save_json_atomic(state.alert_path, prefs)
                         state.alerts = prefs
                     self._send_json(200, prefs)
@@ -519,8 +528,12 @@ def make_handler(state):
             if parsed.path == "/api/rescan":
                 state.touch()
                 try:
+                    shop = arsenal_link.status()
+                    if shop["enabled"] and get_mod_status(watcher.load_json_safe(watcher.SNAPSHOT_PATH))["game_running"] is False:
+                        self._send_json(200, {"ok": True, "shop": arsenal_link.request_scan()})
+                        return
                     with state.run_lock:
-                        result = watcher.run_watch(silent_toast=True, force_web=True)
+                        result = watcher.run_watch(silent_toast=True)
                     warning = "Güncel mağaza alınamadı; son kayıt gösteriliyor." if result else ""
                     self._send_json(200, {"ok": True, "warning": warning})
                 except Exception as e:

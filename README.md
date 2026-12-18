@@ -41,7 +41,7 @@ No Python installation, external server, or account sign-in is required for norm
 
 1. Close Darktide and download Darktide-Arsenal-1.0.0-Win64.zip from [Releases](../../releases).
 2. Extract the ZIP anywhere outside the game folder and double-click Darktide Arsenal.exe.
-3. Confirm your Darktide folder when prompted (the folder containing inaries and mods). Arsenal installs the bundled AccountTracker mod and backs up your original load order to mods/mod_load_order.before-arsenal.bak.
+3. Confirm your Darktide folder when prompted (the folder containing binaries and mods). Arsenal installs the bundled AccountTracker mod and backs up your original load order to mods/mod_load_order.before-arsenal.bak.
 4. Start Darktide and wait at character selection for the first sync. The dashboard opens in your default browser.
 
 > If you already have a standalone AccountTracker installed outside Arsenal, setup stops instead of overwriting it. Back up and remove the old copy first if you want to switch to the bundled version.
@@ -50,26 +50,30 @@ No Python installation, external server, or account sign-in is required for norm
 
 For normal use, no sign-in or token is required — Arsenal syncs directly from the game via AccountTracker.
 
-If you also want store checks while Darktide is closed, advanced users can optionally enable **Game mod > Atoma** after one successful game sync by pasting their own session JSON (Sub, AccessToken, and optional RefreshToken) obtained manually from Fatshark's official web portal (https://accounts.atoma.cloud/).
+To check stores while Darktide is closed, open **Atoma** next to **Buy Me a Coffee** after one successful game sync and follow the guide. Paste your own session JSON (Sub, AccessToken, and optional RefreshToken) from Fatshark's official web portal (https://accounts.atoma.cloud/) into the local panel. The Atoma menu shows scan progress, the next scheduled check, and retry times.
 
 - No Steam/Fatshark password, browser access, or automated sign-in helper is used.
 - Session data and cache are encrypted locally with Windows DPAPI under your Windows account and only communicate directly with Fatshark's endpoints.
 - Fatshark does not officially support third-party session use — treat session tokens like a password. If in doubt, leave this off and sync exclusively through the game.
 
+## Panel Settings
+
+Choose a 12-hour or 24-hour clock in the language menu. The bell controls visual alerts and optional local Armoury audio independently. The game audio file is not included.
+
 ## Build From Source
 
 Tested on Windows x64 with Python 3.11 and PyInstaller 6.x (see BUILD.txt for details):
 
-`powershell
-python -m PyInstaller --onefile --windowed --noupx --name "Darktide Arsenal" --icon arsenal.ico --add-data "assets;assets" --add-data "mods;mods" --add-data "actions.js;." --add-data "language.js;." --add-data "language.html;." --add-data "en.txt;." --add-data "locale-*.json;." --add-data "dump_db.json;." portable.py
-`
+~~~powershell
+python -m PyInstaller --onefile --windowed --noupx --name "Darktide Arsenal" --icon arsenal.ico --add-data "assets/*.jpg;assets" --add-data "mods;mods" --add-data "actions.js;." --add-data "language.js;." --add-data "language.html;." --add-data "en.txt;." --add-data "locale-*.json;." --add-data "dump_db.json;." portable.py
+~~~
 
 ## Release Verification (v1.0.0 SHA-256)
 
-`	ext
-Darktide-Arsenal-1.0.0-Win64.zip : 2f89b28ae3de4835ddd4d9015128748204e89ba542e060e1927ed50e5b7e9637
-Darktide Arsenal.exe             : 11f9087216bb52d6436eb5a7bc2af68a2ab44b9e8fcfd818fee6d95d1cb581b9
-`
+~~~text
+Darktide-Arsenal-1.0.0-Win64.zip : b21f681c9a653118f4e9ab7c3df84dc9f35b5c5ba7bbe501ff88b40e8055ae40
+Darktide Arsenal.exe             : f301d8de5d856aba8ab09e00a9efb8919b6d1a7f46efff7c1426265c284c0027
+~~~
 
 ## License
 

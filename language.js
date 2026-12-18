@@ -5,6 +5,43 @@ const available = code => code==="en" || code==="tr" || Object.hasOwn(locales,co
 let language = "en";
 try {const code=localStorage.getItem("arsenal.lang");if(available(code))language=code;}catch{}
 const phrase = key => locales[language]?.[key] || key;
+const clockControl = document.getElementById("clock-format");
+const clockKey = "arsenal.clockFormat";
+let clockFormat = "24";
+try {if(localStorage.getItem(clockKey)==="12")clockFormat="12";}catch{}
+const clockRenderers=new Map();
+function formatPanelClock(date, seconds=false, timeZone){
+  const key=[language,clockFormat,seconds,timeZone].join("|");
+  if(!clockRenderers.has(key)){
+    clockRenderers.set(key,new Intl.DateTimeFormat(language,{
+      hour:"2-digit",minute:"2-digit",...(seconds?{second:"2-digit"}:{}),
+      hourCycle:clockFormat==="12"?"h12":"h23",timeZone
+    }));
+  }
+  return clockRenderers.get(key).format(date);
+}
+function formatPanelTimestamp(value){
+  if(typeof value!=="string")return "";
+  const match=/^(\d{4}-\d{2}-\d{2})[ T]([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/.exec(value);
+  if(!match)return value;
+  // Snapshot stamps are already in the player's local wall clock.
+  const date=new Date(match[1]+"T"+match[2]+":"+match[3]+":"+(match[4]??"00")+"Z");
+  return Number.isFinite(date.getTime()) ? match[1]+" "+formatPanelClock(date,Boolean(match[4]),"UTC") : value;
+}
+function renderPanelTimes(root=document){
+  for(const el of root.querySelectorAll("[data-panel-time]")){
+    const label=formatPanelTimestamp(el.dataset.panelTime);
+    if(el.textContent!==label)el.textContent=label;
+  }
+}
+function applyClockFormat(value){
+  clockFormat=value==="12"?"12":"24";
+  clockControl.value=clockFormat;
+  renderPanelTimes();
+  updateCountdown();
+  paintLink();
+  renderDockTargets();
+}
 const dictionary = new Map(document.getElementById("english").textContent.trim().split(/\r?\n/).map(line=>line.split("|")));
 function translate(s) {
   if(language==="tr" || !s) return s;
@@ -57,14 +94,17 @@ function localize(node) {
 function setLanguage(code){
   if(!available(code))code="en";
   language=code;
-  if(typeof paintLink==="function")paintLink();
   document.documentElement.lang=code;
   const opt=langList.querySelector('[data-lang="'+code+'"]');
   langButton.replaceChildren(opt.firstElementChild.cloneNode(true),opt.lastElementChild.textContent+" ▾");
   langButton.title=code==="tr"?"Dil seç":code==="en"?"Choose language":phrase("Language");
-  for(const b of langList.children) b.setAttribute("aria-pressed",String(b===opt));
+  for(const b of langList.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed",String(b===opt));
+  document.querySelector("#clock-preference label").textContent=language==="tr"?"Saat biçimi":phrase("Time format");
+  for(const option of clockControl.options){
+    option.textContent=language==="tr"?option.value+" saat":phrase(option.value+" h");
+  }
   localize(document.body);
-  updateTabTitle();
+  applyClockFormat(clockFormat);
 }
 function toggleLanguage(open){
   langList.hidden=!open;langButton.setAttribute("aria-expanded",String(open));
@@ -90,7 +130,7 @@ function saveModLanguage(code){
   }).catch(()=>console.warn("Arsenal: could not save game language"));
 }
 function startLanguage(){
-  for(const opt of langList.children) if(!available(opt.dataset.lang))opt.remove();
+  for(const opt of langList.querySelectorAll("[data-lang]")) if(!available(opt.dataset.lang))opt.remove();
   if(available(window.ARSENAL_LANGUAGE)){
     try{if(!available(localStorage.getItem("arsenal.lang")))language=window.ARSENAL_LANGUAGE;}catch{language=window.ARSENAL_LANGUAGE;}
   }
@@ -103,6 +143,13 @@ function startLanguage(){
     }
   }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["title","placeholder","aria-label"]});
   langButton.onclick=()=>toggleLanguage(langList.hidden);
+  clockControl.onchange=()=>{
+    applyClockFormat(clockControl.value);
+    try{localStorage.setItem(clockKey,clockFormat);}catch{}
+  };
+  window.addEventListener("storage",e=>{
+    if(e.key===clockKey || e.key===null)applyClockFormat(e.newValue);
+  });
   langList.onclick=e=>{
     const b=e.target.closest("[data-lang]");
     if(!b)return;

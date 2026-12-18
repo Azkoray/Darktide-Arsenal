@@ -1,9 +1,8 @@
-Darktide Arsenal 1.0.0 | review sources
+Darktide Arsenal 1.0.0 | local review build
 Windows x64, Python 3.11, PyInstaller 6.22.3. The local-first sources are
 the inputs to the executable. Use the matching main release for play.
 Build in a fresh directory with the supplied assets folder and arsenal.ico.
-python -m PyInstaller --onefile --windowed --noupx --name "Darktide Arsenal" --icon arsenal.ico --add-data "assets;assets" --add-data "mods;mods" --add-data "actions.js;." --add-data "language.js;." --add-data "language.html;." --add-data "en.txt;." --add-data "locale-*.json;." --add-data "dump_db.json;." portable.py
+python -m PyInstaller --onefile --windowed --noupx --name "Darktide Arsenal" --icon arsenal.ico --add-data "assets/*.jpg;assets" --add-data "mods;mods" --add-data "actions.js;." --add-data "language.js;." --add-data "language.html;." --add-data "en.txt;." --add-data "locale-*.json;." --add-data "dump_db.json;." portable.py
 This produces a functional build without the release PE version metadata.
 Run forge_icon.py with Pillow to regenerate the original icon.
 Optional session support is in arsenal_link.py and shop_format.py.
-To regenerate the optional WAV, run forge_chime.py with NumPy and SciPy.

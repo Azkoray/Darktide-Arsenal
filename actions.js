@@ -140,7 +140,7 @@ function applyAlerts(prefs){
     pendingTabNotice="";updateTabTitle();
     document.getElementById("auto-scan-notice")?.classList.add("hidden");
   }
-  window.dispatchEvent(new Event("arsenal:audio"));
+  window.dispatchEvent(new Event("arsenal:notifications"));
 }
 window.addEventListener("storage",e=>{
   if(e.key==="arsenal.alerts" && e.newValue && !pendingAlerts){
@@ -226,7 +226,7 @@ function syncDetails(mod){
   const count=k=>(coverage[k]||[]).filter(end=>end>now).length;
   const rows=[["Armoury",count("armoury")],["Melk",count("melk")],["Envanter",coverage.inventory||0]];
   document.getElementById("sync-summary").innerHTML=rows.map(([label,n])=>'<div><span>'+label+'</span><b class="'+(n<total?'incomplete':'')+'">'+n+'/'+total+'</b></div>').join("")+
-    '<div><span>Bakiyeler</span>'+(coverage.wallet_time?'<b>'+esc(coverage.wallet_time)+'</b>':'<span class="incomplete">Oyun verisi bekleniyor</span>')+'</div>'+
+    '<div><span>Bakiyeler</span>'+(coverage.wallet_time?'<b><time data-panel-time="'+esc(coverage.wallet_time)+'">'+esc(formatPanelTimestamp(coverage.wallet_time))+'</time></b>':'<span class="incomplete">Oyun verisi bekleniyor</span>')+'</div>'+
     (coverage.review?'<div><span>İncelenecek silahlar</span><b class="incomplete">'+Number(coverage.review)+'</b></div>':'');
   const guide=document.getElementById("setup-guide");
   const live=!!lastMod?.active;
@@ -387,20 +387,55 @@ ko:"꺼짐|켜짐|게임 중 일시 중지|요청 제한 또는 오프라인 · 
 ja:"オフ|オン|ゲーム中は一時停止|制限またはオフライン · 自動再試行|セッション期限切れ|アカウント不一致または無効なセッション|有効化|切断して削除|自分の Atoma セッション (JSON)|ゲームを閉じてタブを開いたままにします。Fatshark のサポート対象外です。アカウントへのアクセス権を含むため共有禁止。この PC で暗号化し、Fatshark へのショップ照会と更新にのみ使用します。|キャラクターを同期し、セッションを確認してください。"
 };
 const linkBox=document.getElementById("shop-link"), linkKey=document.getElementById("shop-session"),linkBtn=document.getElementById("shop-toggle");
+const shopOpen=document.getElementById("shop-open"), shopProgress=document.getElementById("shop-progress");
 let linkState={enabled:false,state:"off"},linkError=false,linkBusy=false;
+function placeShopPanel(){
+ if(linkBox.hidden)return;
+ const r=shopOpen.getBoundingClientRect();
+ linkBox.style.left=Math.max(8, Math.min(r.left, innerWidth-linkBox.offsetWidth-8))+"px";
+ linkBox.style.top=r.bottom+6+"px";
+ linkBox.style.maxHeight=Math.max(84,innerHeight-r.bottom-14)+"px";
+}
+function setShopPanel(open){
+ linkBox.hidden=!open;
+ shopOpen.setAttribute("aria-expanded",String(open));
+ if(open)placeShopPanel();
+ else linkKey.value="";
+}
+shopOpen.classList.toggle("hidden",!LIVE_MODE);
+shopOpen.onclick=()=>setShopPanel(linkBox.hidden);
+document.addEventListener("click",e=>{
+ if(!linkBox.hidden && !linkBox.contains(e.target) && !shopOpen.contains(e.target))setShopPanel(false);
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape" && !linkBox.hidden){setShopPanel(false);shopOpen.focus();}
+});
+window.addEventListener("resize",placeShopPanel);
 function paintLink(data){
  if(data)linkState=data;
  const t=(linkStrings[language]||linkStrings.en).split("|");
  const st=["off","on","game","wait","expired","blocked"].indexOf(linkState.state);
- linkBox.querySelector("summary").textContent="Atoma · "+t[Math.max(st,0)];
+ const tr=language==="tr";
+ const word=(turkish,english)=>tr?turkish:phrase(english);
+ const progress=linkState.progress;
+ const date=linkState.next_scan && new Date(linkState.next_scan*1000);
+ const time=date?formatPanelClock(date):"";
+ const label=progress?word("Taranıyor","Scanning"):t[Math.max(st,0)];
+ const detail=progress ? label+" · "+progress.done+" / "+progress.total+" "+word("mağaza","stores")
+  : time && st===3 ? word("Yeniden deneme","Retry at")+" "+time
+  : time && st===1 ? word("Sonraki deneme","Next attempt")+" ~"+time : label;
+ shopProgress.textContent=detail;
+ shopOpen.textContent=progress?"Atoma · "+progress.done+"/"+progress.total:"Atoma";
+ shopOpen.title="Atoma · "+detail;
+ shopOpen.setAttribute("aria-label",shopOpen.title);
+ shopOpen.toggleAttribute("data-running",Boolean(progress));
+ shopOpen.classList.toggle("btn-gold",Boolean(linkState.enabled));
  linkBox.querySelector("p").textContent=t[9];
  linkKey.hidden=linkState.enabled;
  linkKey.placeholder=t[8];linkKey.setAttribute("aria-label",t[8]);
  linkBtn.textContent=t[linkState.enabled?7:6];
  linkBox.querySelector("small").textContent=linkError?t[10]:"";
 }
-linkBox.ontoggle=()=>{if(!linkBox.open)linkKey.value="";if(!syncCard.hidden)placeDetails(document.getElementById("mod-status"));};
-new MutationObserver(()=>{if(syncCard.hidden){linkKey.value="";linkBox.open=false;}}).observe(syncCard,{attributes:true,attributeFilter:["hidden"]});
 linkBtn.onclick=async()=>{
  if(linkBusy)return;
  linkBusy=linkBtn.disabled=true;
@@ -421,4 +456,63 @@ linkBtn.onclick=async()=>{
  finally{linkKey.value="";linkBusy=linkBtn.disabled=false;}
 };
 paintLink();
+
+function initNotificationSettings(){
+  const button=document.getElementById("btn-notifications");
+  const menu=document.getElementById("notification-settings");
+  const sound=document.getElementById("alert-on");
+  const slider=document.getElementById("alert-level");
+  const amount=menu.querySelector("output");
+  const visual=document.getElementById("visual-on");
+  const available=LIVE_MODE && window.ARSENAL_ARMOURY_SOUND===true;
+  let dragging=false;
+  button.disabled=!LIVE_MODE;
+  sound.disabled=!available;
+  document.getElementById("armoury-sound-missing").hidden=!LIVE_MODE || available;
+
+  function syncControls(){
+    sound.checked=available && alertPrefs.sound!==false;
+    visual.checked=alertPrefs.visual!==false;
+    if(!dragging)slider.value=alertPrefs.alert_volume??100;
+    slider.disabled=!sound.checked;
+    amount.textContent=slider.value+"%";
+    button.toggleAttribute("data-muted",!visual.checked && (!sound.checked || Number(slider.value)===0));
+  }
+  function placeMenu(){
+    if(menu.hidden)return;
+    const bounds=button.getBoundingClientRect();
+    menu.style.top=bounds.bottom+7+"px";
+    menu.style.left=Math.max(8,Math.min(innerWidth-8,bounds.right)-menu.offsetWidth)+"px";
+    menu.style.maxHeight=Math.max(60,innerHeight-bounds.bottom-15)+"px";
+  }
+  function toggle(open){
+    menu.hidden=!open;
+    button.setAttribute("aria-expanded",String(open));
+    if(open)placeMenu();
+  }
+  button.onclick=()=>toggle(menu.hidden);
+  window.addEventListener("resize",placeMenu);
+  window.addEventListener("arsenal:notifications",syncControls);
+  document.addEventListener("click",event=>{
+    if(!menu.hidden && !menu.contains(event.target) && !button.contains(event.target))toggle(false);
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && !menu.hidden){toggle(false);button.focus();}
+  });
+  sound.onchange=()=>{
+    const volume=Number(slider.value) || (sound.checked ? 100 : 0);
+    saveAlerts({sound:sound.checked,alert_volume:volume});
+  };
+  slider.oninput=()=>{
+    dragging=true;
+    amount.textContent=slider.value+"%";
+  };
+  slider.onchange=()=>{
+    dragging=false;
+    saveAlerts({alert_volume:Number(slider.value)});
+  };
+  visual.onchange=()=>saveAlerts({visual:visual.checked});
+  syncControls();
+}
+initNotificationSettings();
 

@@ -1,11 +1,4 @@
 <style>
-#sound-menu{position:fixed;z-index:130;width:min(288px,calc(100vw - 20px));box-sizing:border-box;background:var(--panel);border:1px solid var(--border-hi);box-shadow:0 10px 26px #000a;border-radius:7px;padding:14px;color:var(--text);font-size:12px;overflow:auto;white-space:normal}
-#sound-menu label{display:flex;align-items:center;gap:9px;cursor:pointer}
-#sound-menu output{margin-left:auto;color:var(--gold);font:11px var(--mono)}
-#sound-menu input{accent-color:var(--gold);cursor:pointer;margin:0;flex:none}
-#sound-menu input[type=range]{display:block;width:100%;height:22px;margin:5px 0 10px;padding:0}
-#sound-menu input:disabled{opacity:.45;cursor:default}
-#sound-menu label:last-child{padding-top:11px;border-top:1px solid var(--border)}
 .language{position:relative;flex:none}
 .language svg{width:23px;height:15px;border-radius:2px;box-shadow:0 0 0 1px #ffffff25;filter:saturate(.82)}
 .language button{display:flex;align-items:center;gap:7px}
@@ -14,6 +7,8 @@
 #lang-list button{width:100%;background:none;border:0;color:var(--text);padding:9px;cursor:pointer;font:inherit;border-radius:3px}
 #lang-list button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--gold-bg);color:var(--gold)}
 #lang-list small{margin-left:auto;font-family:var(--mono)}
+#clock-preference{position:sticky;top:-4px;z-index:1;background:var(--panel);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;margin:0 0 4px;border-bottom:1px solid var(--border);font-size:12px}
+#clock-preference select{min-width:65px;padding:4px 5px;color:var(--text);background:var(--panel-alt);border:1px solid var(--border-hi);border-radius:4px;color-scheme:dark}
 .top-actions{max-width:100%}
 .brand>div,.modal-body>*{min-width:0}
 .tbl-wrap tr.row-click td:last-child{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.35;text-wrap:balance;padding-inline:7px 12px}
@@ -54,6 +49,7 @@
 <div class="language" translate="no">
 <button class="btn" id="lang-switch" type="button" aria-controls="lang-list" aria-expanded="false"></button>
 <div hidden id="lang-list">
+<div id="clock-preference"><label for="clock-format">Time format</label><select id="clock-format"><option value="12">12 h</option><option value="24" selected>24 h</option></select></div>
 <button type="button" lang="en" data-lang="en"><svg aria-hidden="true" viewBox="0 0 39 26">
 <rect width="39" height="26" fill="#193769"/>
 <path d="M0 0L39 26M39 0L0 26" stroke="white" stroke-width="6"/><path d="M0 0L39 26M39 0L0 26" stroke="#ca243c" stroke-width="2.5"/>

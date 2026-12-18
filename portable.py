@@ -114,7 +114,7 @@ def main():
             if info.get("app")!="ArsenalLocal":
                 raise ValueError()
         except Exception:
-            raise RuntimeError("Local port 47891 is busy.")
+            raise RuntimeError(f"Local port {panel_server.PANEL_PORT} is busy.")
         finally:con.close()
         if info.get("version") != watcher.APP_VERSION:
             message("Close the old Arsenal panel, wait 20 seconds and retry.",0x30)

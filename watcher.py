@@ -867,6 +867,16 @@ def build_offline_html(payload):
   }}
   .btn-icon {{ padding: 6px 8px; min-width: 32px; }}
   .btn-icon svg {{ width: 14px; height: 14px; display: block; }}
+  #notification-settings:not([hidden]) {{
+    position:fixed;z-index:35;width:min(275px,calc(100vw - 16px));box-sizing:border-box;
+    padding:12px;border:1px solid #37404b;border-radius:7px;background:#11151c;
+    display:grid;gap:9px;overflow:auto;
+  }}
+  #notification-settings label {{display:flex;align-items:center;gap:7px;font-size:12px}}
+  #notification-settings output {{margin-left:auto;color:var(--gold)}}
+  #notification-settings input[type="range"] {{width:100%;margin:0;accent-color:var(--gold)}}
+  #btn-notifications[aria-expanded="true"] {{color:var(--gold);border-color:var(--gold)}}
+  #btn-notifications[data-muted] {{color:var(--muted)}}
 
   /* Interactive Canvas Layers (GLSL Live Art Flanks + Foreground Cursor Trail) */
   .gl-flank {{
@@ -1199,6 +1209,8 @@ def build_offline_html(payload):
     background: var(--red-bg); border: 1px solid var(--red-bd); color: #f5b5b5;
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }}
+  .warn-banner.rotation-progress {{background:var(--panel-alt);border-color:var(--border);color:var(--text)}}
+  #shop-open[data-running] {{color:var(--gold)}}
   .offline-banner {{
     padding: 10px 14px; border-radius: 6px; font-size: 12.5px;
     background: var(--blue-bg); border: 1px solid var(--blue-bd); color: #b8ddf5;
@@ -1619,11 +1631,11 @@ def build_offline_html(payload):
       <div>
         <div class="brand-title-row">
           <h1>Darktide Arsenal</h1>
-          <span class="rot-chip">{esc(meta["hour_label"])} Rotasyonu &bull; Yenilenmeye <b id="countdown">-- dk</b></span>
+          <span class="rot-chip"><time id="rotation-clock">{esc(meta["hour_label"])}</time><span id="rotation-caption"> Rotasyonu &bull; Yenilenmeye </span><b id="countdown">-- dk</b></span>
           <span id="auto-scan-notice" class="auto-scan-notice hidden" role="status" aria-live="polite"></span>
         </div>
         <div class="brand-meta">
-          <span class="scan-state"><span class="scan-state-dot{' ok' if scan_fresh else ''}" role="img" aria-label="{'Başarılı tarama' if scan_fresh else 'Tarama durumu uyarısı'}"></span>Son tarama: <span class="mono" style="color:var(--text)">{esc(meta["scanned_at"])}</span></span>
+          <span class="scan-state"><span class="scan-state-dot{' ok' if scan_fresh else ''}" role="img" aria-label="{'Başarılı tarama' if scan_fresh else 'Tarama durumu uyarısı'}"></span>Son tarama: <time class="mono" data-panel-time="{esc(meta["scanned_at"])}" style="color:var(--text)">{esc(meta["scanned_at"])}</time></span>
           <span>&bull;</span>
           <span>Kaynak: <span class="{source_badge_cls}">{esc(meta["source_label"])}</span></span>
           <button type="button" id="mod-status" aria-controls="sync-card" aria-expanded="false">Oyun modu: <span>Kontrol ediliyor</span></button>
@@ -1634,20 +1646,19 @@ def build_offline_html(payload):
 
     <div class="top-actions">
       <a class="coffee-link" translate="no" title="Buy Me a Coffee" aria-label="Buy Me a Coffee" href="https://buymeacoffee.com/azkoary" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#d6ad58" stroke-width="1.5" stroke-linecap="round"><path d="M3 7h11v4a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM14 8h1.5a2.5 2.5 0 0 1 0 5H14M6 4V2m4 2V2M2 18h14"/></svg><span>Buy Me a Coffee</span></a>
+      <button id="shop-open" class="btn hidden" type="button" aria-controls="shop-link" aria-expanded="false" translate="no">Atoma</button>
       <button id="btn-open-targets" class="btn btn-gold" type="button" aria-haspopup="dialog" aria-controls="target-modal">
         <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg>
         Eşya Hedefleri <span class="count-tag count-gold" id="top-tgt-cnt">{active_target_cfg_count}</span>
       </button>
       <button id="btn-rescan" class="btn hidden" type="button">Şimdi Tara</button>
-      <button id="btn-sfx-toggle" class="btn btn-icon" type="button" title="Ses ayarları" aria-label="Ses ayarları" aria-controls="sound-menu" aria-expanded="false">
-        <svg id="ico-sfx-on" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-        <svg id="ico-sfx-off" class="hidden" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <button id="btn-notifications" class="btn btn-icon" type="button" title="Bildirim ayarları" aria-label="Bildirim ayarları" aria-controls="notification-settings" aria-expanded="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 4-1 5.5-2.5 7.5h17C19 13.5 18 12 18 8zM10 19a2 2 0 0 0 4 0"/></svg>
       </button>
-      <div id="sound-menu" class="hidden" role="group" aria-label="Ses ayarları">
-        <label><input type="checkbox" id="effects-on">Ses efektleri<output for="effects-level"></output></label>
-        <input type="range" id="effects-level" min="0" max="100" aria-label="Ses efektleri">
+      <div id="notification-settings" hidden role="group" aria-label="Bildirim ayarları">
         <label><input type="checkbox" id="alert-on">Mağaza bildirim sesi<output for="alert-level"></output></label>
         <input type="range" id="alert-level" min="0" max="100" aria-label="Mağaza bildirim sesi">
+        <small class="muted" id="armoury-sound-missing" hidden>Yerel Armoury sesi bulunamadı.</small>
         <label><input type="checkbox" id="visual-on">Görsel mağaza bildirimleri</label>
       </div>
       {resource("language.html")}
@@ -1663,17 +1674,28 @@ def build_offline_html(payload):
 
   <div id="sync-card" hidden tabindex="0">
     <div id="sync-summary"></div>
-    <details translate="no" id="shop-link" style="margin:8px 0;padding:8px;border:1px solid #303844;border-radius:5px;overflow-wrap:anywhere">
-      <summary style="cursor:pointer;color:#e6bd69">Atoma</summary>
-      <p style="line-height:1.5;max-width:48ch"></p>
-      <input id="shop-session" type="password" autocomplete="off" spellcheck="false" maxlength="38000" style="width:100%;box-sizing:border-box;margin-bottom:7px;background:#0b0d11;border:1px solid #37404b;padding:7px;color:white">
-      <button type="button" class="btn" id="shop-toggle"></button>
-      <small style="display:block;color:#efba76" role="status"></small>
-    </details>
     <div class="inventory-details" id="inventory-status-list">Kontrol ediliyor...</div>
   </div>
+  <section id="shop-link" hidden aria-label="Atoma" style="position:fixed;z-index:35;width:min(430px,calc(100vw - 16px));max-height:65vh;overflow:auto;box-sizing:border-box;padding:14px;background:#11151c;border:1px solid #37404b;border-radius:7px;overflow-wrap:anywhere">
+    <strong translate="no">Atoma</strong>
+    <div id="shop-progress" translate="no" role="status" style="margin-top:6px;color:var(--gold)"></div>
+    <p translate="no" style="line-height:1.5"></p>
+    <p style="line-height:1.5">Sunucuya yük binmemesi için Atoma, saat başından sonra yaklaşık 5 dakika içinde taramaya başlar. Sadece süresi dolan mağazaları sırayla kontrol eder.</p>
+    <details id="shop-guide">
+      <summary>Atoma oturumu nasıl bağlanır?</summary>
+      <ol style="padding-left:20px;line-height:1.6">
+        <li>Önce oyunu açıp karakterlerini eşitle. Ardından oyunu kapat.</li>
+        <li><a href="https://accounts.atoma.cloud/" target="_blank" rel="noopener noreferrer">Resmî Atoma sayfasını aç</a> ve hesabına giriş yap.</li>
+        <li>Atoma sekmesinin geliştirici araçlarında Uygulama veya Depolama bölümünü aç. Yerel Depolama altında Atoma alanını seç ve user kaydının değerini kopyala.</li>
+        <li>Değeri yalnızca aşağıdaki alana yapıştırıp bağlantıyı etkinleştir. Panonu ardından temizle.</li>
+      </ol>
+    </details>
+    <input id="shop-session" type="password" autocomplete="off" spellcheck="false" maxlength="38000" style="width:100%;box-sizing:border-box;margin:8px 0;background:#0b0d11;border:1px solid #37404b;padding:7px;color:white">
+    <button type="button" class="btn" id="shop-toggle" translate="no"></button>
+    <small translate="no" style="display:block;color:#efba76" role="status"></small>
+  </section>
   <div id="setup-guide" hidden></div>
-  <div id="scan-warning">{f'<div class="warn-banner"><span>{esc(meta["warning"])}</span></div>' if meta.get("warning") else ''}</div>
+  <div id="scan-warning">{f'<div class="warn-banner{" rotation-progress" if meta.get("store_pending") else ""}"><span>{esc(meta["warning"])}</span></div>' if meta.get("warning") else ''}</div>
 
   <div class="wallet-strip">
     <div class="w-cell">
@@ -1872,8 +1894,9 @@ def build_offline_html(payload):
             </select>
           </div>
           <div class="field">
-            <label>Envanterde Kaç Adet Olsun?</label>
-            <select id="c-max">
+            <label for="c-max">Envanterde toplam kaç adet olsun?</label>
+            <small class="muted" id="curio-count-help">Sahip olduğun uygun Curio’lar bu toplama dahildir.</small>
+            <select id="c-max" aria-describedby="curio-count-help">
               <option value="1">1 Adet</option>
               <option value="2" selected>2 Adet</option>
               <option value="3">3 Adet</option>
@@ -1916,7 +1939,7 @@ let lastAutomaticScan = initialScan.auto_scan;
 let baseDocumentTitle = "";
 let pendingTabNotice = "";
 function updateTabTitle() {{
-  baseDocumentTitle = "Darktide Arsenal — " + new Date().toTimeString().slice(0,5);
+  baseDocumentTitle = "Darktide Arsenal — " + formatPanelClock(new Date());
   const title = pendingTabNotice ? "● " + translate(pendingTabNotice) + " • " + baseDocumentTitle : baseDocumentTitle;
   if(document.title!==title)document.title=title;
 }}
@@ -1995,16 +2018,19 @@ function updateCountdown() {{
   const now = new Date();
   const ends = (coverage.armoury || []).filter(end=>end*1000>now.getTime());
   updateTabTitle();
-  const chip=document.querySelector(".rot-chip"), el=document.getElementById("countdown");
-  if(!chip||!el)return;
-  const hour=now.toTimeString().slice(0,2)+":00";
+  const clock=document.getElementById("rotation-clock");
+  const caption=document.getElementById("rotation-caption"),el=document.getElementById("countdown");
+  if(!clock||!caption||!el)return;
+  const hour=new Date(now);
+  hour.setMinutes(0,0,0);
+  const display=formatPanelClock(hour);
+  if(clock.textContent!==display)clock.textContent=display;
+  const label=ends.length ? translate(" Rotasyonu • Yenilenmeye ") : " · ";
+  if(caption.textContent!==label)caption.textContent=label;
   if(!ends.length){{
-    if(chip.firstChild.nodeValue!==hour+" · ")chip.firstChild.nodeValue=hour+" · ";
     if(el.textContent!=="…")el.textContent="…";
     return;
   }}
-  if(chip.firstChild.nodeValue?.slice(0,5)!==hour || el.textContent==="…")
-    chip.firstChild.nodeValue=hour+" Rotasyonu • Yenilenmeye ";
   const rem=Math.ceil((Math.min(...ends)*1000-now.getTime())/60000);
   if(parseInt(el.textContent,10)!==rem)el.textContent=rem+" dk";
 }}
@@ -2161,7 +2187,7 @@ function renderDockTargets() {{
           ${{classBadge(c.archetype)}}
           <span class="dock-tgt-name">${{esc(desc)}}</span>
         </div>
-        <span class="mono muted" style="font-size:11px" title="${{progress === null ? "Tüm karakterlerin envanter kaydı bekleniyor" : (entry.character_count > 1 ? "Aynı sınıftaki karakterler arasında en düşük sayı. " : "") + "Son envanter kaydı: " + esc(entry.updated_at)}}">${{progress === null ? "—" : progress}} / ${{Number(c.max_owned_count || 1)}}${{progress!==null && entry.interim>0 ? ` <b class="interim-count" tabindex="0" title="Geçici Curio">+${{entry.interim}}</b>` : ""}}</span>
+        <span class="mono muted" style="font-size:11px" title="${{progress === null ? "Tüm karakterlerin envanter kaydı bekleniyor" : (entry.character_count > 1 ? "Aynı sınıftaki karakterler arasında en düşük sayı. " : "") + "Son envanter kaydı: " + esc(formatPanelTimestamp(entry.updated_at))}}">${{progress === null ? "—" : progress}} / ${{Number(c.max_owned_count || 1)}}${{progress!==null && entry.interim>0 ? ` <b class="interim-count" tabindex="0" title="Geçici Curio">+${{entry.interim}}</b>` : ""}}</span>
       </div>
     `);
   }});
@@ -2827,7 +2853,7 @@ function applyStatusUI(data) {{
       const rows = (data.mod.inventories || []).map(c => {{
         const name = archLabel(c.archetype) + (c.name ? " · " + c.name : "");
         const when = c.updated_at || "Kayıt yok";
-        return `<div class="inventory-row"><span>${{esc(name)}}</span><span title="${{c.fresh ? "Yeni envanter kaydı" : "Son kaydedilen envanter kullanılıyor"}}">${{esc(when)}}${{c.fresh ? " · Güncel" : " · Son kayıt"}}</span></div>`;
+        return `<div class="inventory-row"><span>${{esc(name)}}</span><span title="${{c.fresh ? "Yeni envanter kaydı" : "Son kaydedilen envanter kullanılıyor"}}"><time data-panel-time="${{esc(when)}}">${{esc(formatPanelTimestamp(when))}}</time>${{c.fresh ? " · Güncel" : " · Son kayıt"}}</span></div>`;
       }});
       invList.innerHTML = rows.length ? rows.join("") : "Henüz envanter kaydı yok.";
     }}
@@ -2907,6 +2933,7 @@ async function refreshLiveStatus() {{
     WEAPON_CATALOG = scan.catalog;
     CURIO_PROGRESS = scan.curio_progress || [];
     regions.forEach(([current, fresh]) => current.replaceChildren(...fresh.childNodes));
+    renderPanelTimes();
     setDetails(false);
     applyStatusUI(data);
     const newWallets = page.querySelectorAll(".w-val");
@@ -2960,6 +2987,10 @@ document.getElementById("btn-rescan").addEventListener("click", async () => {{
     const res = await fetch("/api/rescan", {{ method: "POST", headers: {{ "X-Panel-Token": window.PANEL_TOKEN }} }});
     if (!res.ok) throw new Error();
     const result = await res.json();
+    if (result.shop) {{
+      paintLink(result.shop);
+      setShopPanel(true);
+    }}
     await refreshLiveStatus();
     if (result.warning) showToast(result.warning, "err");
     btn.disabled = false;
@@ -3474,221 +3505,6 @@ initModalForms();
   requestAnimationFrame(frame);
 }})();
 
-// === PROCEDURAL DARKTIDE COGITATOR AUDIO ENGINE (Web Audio API, Zero External Files) ===
-(function initDarktideAudio() {{
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  const menu=document.getElementById("sound-menu"), sfxBtn=document.getElementById("btn-sfx-toggle");
-  const visual=document.getElementById("visual-on");
-  const channels=["effects","alert"].map((key,i)=>({{
-    flag:i?"sound":"effects", level:key+"_volume",
-    on:document.getElementById(key+"-on"), slider:document.getElementById(key+"-level"),
-    output:menu.querySelector('output[for="'+key+'-level"]')
-  }}));
-  let legacy=true;
-  try {{legacy=localStorage.getItem("dt_sfx_enabled")!=="0";}}catch{{}}
-  if(alertPrefs.sound===undefined && alertPrefs.effects===undefined && !legacy)
-    saveAlerts({{sound:false,effects:false}});
-  let ctx=null;
-  const level=i=>channels[i].on.checked ? Number(channels[i].slider.value)/100 : 0;
-  async function withAudio(play,channel=0) {{
-    if (!AudioCtx || !level(channel)) return;
-    try {{
-      if (!ctx || ctx.state === "closed") {{
-        ctx = new AudioCtx();
-        ctx.addEventListener("statechange", syncBtn);
-      }}
-      const c = ctx;
-      if (c.state !== "running") await c.resume();
-      if (level(channel) && ctx === c && c.state === "running") {{
-        play(c);
-      }}
-    }} catch {{
-      // The next click can retry if audio is blocked or interrupted.
-    }}
-    syncBtn();
-  }}
-
-  function syncBtn() {{
-    const enabled=!!(level(0)||level(1));
-    document.getElementById("ico-sfx-on").classList.toggle("hidden", !enabled);
-    document.getElementById("ico-sfx-off").classList.toggle("hidden", enabled);
-    sfxBtn.style.color=enabled?"var(--gold)":"var(--muted)";
-    for(const ch of channels){{
-      ch.slider.disabled=!ch.on.checked;
-      ch.output.textContent=ch.slider.value+"%";
-    }}
-  }}
-  function syncSettings(){{
-    for(const ch of channels){{
-      ch.on.checked=alertPrefs[ch.flag]??legacy;
-      if(!ch.dragging) ch.slider.value=alertPrefs[ch.level]??100;
-    }}
-    visual.checked=alertPrefs.visual!==false;
-    syncBtn();
-  }}
-  syncSettings();
-
-  // Short damped contacts. The slider is shared, the transient is specific to each control.
-  const contacts = new Map();
-  const profiles = {{
-    tab:[365,.013,.048,.007,.14], select:[272,.021,.074,.012,.24],
-    open:[202,.028,.086,.036,.42], close:[168,.025,.072,.022,.28],
-    lock:[318,.024,.098,.046,.63], scan:[482,.092,.34,.108,.79]
-  }};
-  let lastTap=-1, previous=-1;
-  function contact(c,kind,channel=0) {{
-    if(!level(channel) || (!channel && c.currentTime-lastTap<.065))return;
-    if(!channel)lastTap=c.currentTime;
-    previous=(previous+1+Math.floor(Math.random()*3))%4;
-    const key=c.sampleRate+"/"+kind+previous;
-    const [base,decay,peak,gap,second]=profiles[kind];
-    if(!contacts.has(key)){{
-      const sr=c.sampleRate;
-      const buf=c.createBuffer(1,Math.ceil((gap+decay*6)*sr),sr);
-      const data=buf.getChannelData(0);
-      function hit(offset,weight,f){{
-        const begin=Math.round(sr*offset);
-        let seed=(previous+9)*314159+begin;
-        const random=()=>{{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/2147483648-1;}};
-        const force=new Float32Array(Math.ceil(sr*.027));
-        let low=0;
-        for(let n=0;n<force.length;n++){{
-          const t=n/sr;
-          low+=.38*(random()-low);
-          force[n]=(low*.85+Math.exp(-t/.00052))*Math.exp(-t/.0034)*(1-Math.exp(-t/.00019));
-        }}
-        for(const [ratio,amp,damp] of [[.71,.36,.7],[1,.93,1],[1.84,.61,.63],[3.48,.45,.41],[5.7,.31,.26],[8.28,.19,.17]]){{
-          const omega=2*Math.PI*f*ratio/sr;
-          const r=Math.exp(-1/(decay*damp*sr)), a=2*Math.cos(omega)*r, b=r*r;
-          const drive=Math.sin(omega)*weight*amp;
-          let u=0,v=0;
-          for(let n=0;n+begin<data.length;n++){{
-            const y=(n<force.length?force[n]*drive:0)+a*u-b*v;
-            data[n+begin]+=y;
-            v=u;u=y;
-          }}
-        }}
-      }}
-      hit(0,1,base);
-      hit(gap,second,base*1.26);
-      let max=.0001;
-      for(const v of data)max=Math.max(max,Math.abs(v));
-      for(let i=0;i<data.length;i++)data[i]*=peak/max*Math.min(1,(data.length-1-i)/128);
-      contacts.set(key,buf);
-    }}
-    const src=c.createBufferSource(),gain=c.createGain();
-    src.buffer=contacts.get(key);
-    src.playbackRate.value=.977+Math.random()*.046;
-    gain.gain.value=level(channel)*(.93+Math.random()*.07);
-    src.connect(gain);gain.connect(c.destination);
-    src.onended=()=>{{src.disconnect();gain.disconnect();}};
-    src.start();
-  }}
-  function playSelect(c){{contact(c,"select");}}
-  function playTab(c){{contact(c,"tab");}}
-  function playModal(c,opening){{contact(c,opening?"open":"close");}}
-  function playConfirm(c){{contact(c,"lock");}}
-  function playScanFallback(c){{contact(c,"scan",1);}}
-
-
-  let scanSoundBuffer = null;
-  function playScanNotification(c) {{
-    if (!scanSoundBuffer) {{
-      scanSoundBuffer = fetch(new URL("assets/arsenal-chime.wav", document.baseURI))
-        .then(response => {{ if (!response.ok) throw new Error("Bildirim sesi yüklenemedi"); return response.arrayBuffer(); }})
-        .then(bytes => c.decodeAudioData(bytes))
-        .catch(error => {{ scanSoundBuffer = null; throw error; }});
-    }}
-    scanSoundBuffer.then(buffer => {{
-      if (!level(1) || ctx !== c || c.state !== "running") return;
-      const source = c.createBufferSource();
-      const volume = c.createGain();
-      source.buffer = buffer;
-      volume.gain.value = level(1);
-      source.connect(volume); volume.connect(c.destination);
-      source.start();
-      document.getElementById("btn-sfx-toggle")?.setAttribute("data-notification-audio", "playing");
-    }}).catch(() => {{
-      document.getElementById("btn-sfx-toggle")?.setAttribute("data-notification-audio", "fallback");
-      if (level(1) && ctx === c && c.state === "running") playScanFallback(c);
-    }});
-  }}
-
-  document.addEventListener("darktide:automatic-scan", async event => {{
-    if (!level(1)) return;
-    try {{
-      const response = await fetch("/api/scan-sound", {{
-        method: "POST",
-        headers: {{ "Content-Type": "application/json", "X-Panel-Token": window.PANEL_TOKEN }},
-        body: JSON.stringify({{ scan: event.detail }})
-      }});
-      if (!response.ok) throw new Error("Bildirim sesi oynatılamadı");
-      document.getElementById("btn-sfx-toggle")?.setAttribute("data-notification-audio", "native");
-    }} catch {{
-      void withAudio(playScanNotification,1);
-    }}
-  }});
-
-  window.addEventListener("arsenal:audio",syncSettings);
-  for(const [i,ch] of channels.entries()){{
-    ch.on.onchange=()=>{{
-      if(ch.on.checked && ch.slider.value==="0") ch.slider.value=100;
-      syncBtn();
-      saveAlerts({{[ch.flag]:ch.on.checked,[ch.level]:Number(ch.slider.value)}});
-      if(!i) void withAudio(playConfirm);
-    }};
-    ch.slider.oninput=()=>{{ch.dragging=true;syncBtn();}};
-    ch.slider.onchange=()=>{{
-      ch.dragging=false;
-      saveAlerts({{[ch.level]:Number(ch.slider.value)}});
-      if(!i) void withAudio(playConfirm);
-    }};
-  }}
-  visual.onchange=()=>saveAlerts({{visual:visual.checked}});
-  function positionMenu(){{
-    const r=sfxBtn.getBoundingClientRect();
-    menu.style.top=(r.bottom+7)+"px";
-    menu.style.left=Math.max(10,Math.min(innerWidth-10,r.right)-menu.offsetWidth)+"px";
-    menu.style.maxHeight=Math.max(60,innerHeight-r.bottom-17)+"px";
-  }}
-  function showMenu(open){{
-    menu.classList.toggle("hidden",!open);
-    sfxBtn.setAttribute("aria-expanded",String(open));
-    if(open)positionMenu();
-  }}
-  sfxBtn.onclick=()=>showMenu(menu.classList.contains("hidden"));
-  addEventListener("resize",()=>{{if(!menu.classList.contains("hidden"))positionMenu();}});
-  document.addEventListener("click",e=>{{if(!e.target.closest("#sound-menu,#btn-sfx-toggle"))showMenu(false);}});
-  document.addEventListener("keydown",e=>{{
-    if(e.key==="Escape"&&!menu.classList.contains("hidden")){{showMenu(false);sfxBtn.focus();}}
-  }});
-
-  // No hover sound: keep the panel quiet while watching on the other screen.
-  document.addEventListener("click", e => {{
-    if (e.target.closest("#btn-sfx-toggle, button:disabled")) return;
-    if (e.target.closest("#btn-save-targets, #btn-save-token, #btn-add-w, #btn-add-c, #btn-copy-snippet")) {{
-      void withAudio(playConfirm);
-      return;
-    }}
-    if (e.target.closest("#btn-open-targets, #btn-open-token, #btn-open-auto")) {{
-      void withAudio(c => playModal(c, true));
-      return;
-    }}
-    if (e.target.closest("[data-close]")) {{
-      void withAudio(c => playModal(c, false));
-      return;
-    }}
-    if (e.target.closest(".cls-tab, .seg-btn, .subtab")) {{
-      void withAudio(playTab);
-      return;
-    }}
-    if (e.target.closest("tr.row-click, button")) {{
-      void withAudio(playSelect);
-    }} else if (ctx?.state !== "running") {{
-      void withAudio(()=>{{}});
-    }}
-  }}, true);
-}})();
 startLanguage();
 syncDetails();
 dropExpired();
@@ -3790,13 +3606,16 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
             if end > checked:
                 valid[cid, key] = end
             else:
-                missing.append(f'{c.get("name") or c.get("archetype")} / {label}')
+                missing.append(label)
     if not valid and source_code in ("MOD","MOD_STALE","WEB_API","WEB_PARTIAL"):
         source_code = "MOD_STALE"
         source_label = "Oyun Modu (Son Kayıt)"
         warning_msg = "Mağaza kaydı eski. Güncel teklifler için yeniden eşitle." if snap_chars else "Oyun verisi bekleniyor"
     elif missing and source_code in ("MOD","WEB_API","WEB_PARTIAL"):
-        warning_msg = "Taranamayan mağazalar: " + ", ".join(missing) + ". Yalnızca taranan mağazalar listeleniyor."
+        if set(missing) == {"Armoury"} and not any(key == "Armoury_Exchange" for _, key in valid):
+            warning_msg = "Armoury yenileniyor · Melk teklifleri güncel"
+        else:
+            warning_msg = "Bazı mağazalar yenileniyor · Geçerliliği süren teklifler gösteriliyor"
         if source_code == "WEB_API":
             source_code, source_label = "WEB_PARTIAL", "Atoma"
         elif source_code == "MOD":
@@ -3997,6 +3816,7 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
             "source_code": source_code,
             "source_label": source_label,
             "warning": warning_msg,
+            "store_pending": bool(valid and missing),
             "auto_scan": state.get("last_auto_scan", ""),
             "auto_matches": state.get("last_auto_matches", False),
         },

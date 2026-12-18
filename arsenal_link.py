@@ -11,6 +11,9 @@ LOCK = threading.RLock()
 SESSION = None
 STATUS = 'off'
 NEXT = 0
+WAKE = threading.Event()
+PROGRESS = None
+NEXT_SCAN = None
 IDENT = re.compile(r'[A-Za-z0-9_-]{1,128}')
 class Stop(Exception): pass
 
@@ -87,7 +90,19 @@ def change(payload,watcher):
         NEXT=0
 
 def status():
-    with LOCK:return dict(enabled=SESSION is not None or FILE.exists(),state=STATUS)
+    with LOCK:
+        return dict(enabled=SESSION is not None or FILE.exists(),
+                    state='scanning' if PROGRESS is not None else STATUS,
+                    progress=dict(PROGRESS) if PROGRESS is not None else None,
+                    next_scan=SESSION.get('retry') if SESSION and STATUS == 'wait' else NEXT_SCAN)
+
+
+def request_scan():
+    # The same worker handles automatic and manual requests. Its timing
+    # checks still apply, even if the button is pressed in multiple tabs.
+    if SESSION is not None:
+        WAKE.set()
+    return status()
 
 def merged(chars,w):
     with LOCK:
@@ -104,7 +119,7 @@ def merged(chars,w):
         return out,used
 
 def tick(w,game):
-    global STATUS,NEXT
+    global STATUS,NEXT,PROGRESS,NEXT_SCAN
     with LOCK:
         session=SESSION
         now=time.time()
@@ -119,6 +134,7 @@ def tick(w,game):
         if game(snap)['game_running'] is not False:
             changed=STATUS!='game'
             STATUS='game'
+            NEXT_SCAN=None
             return changed
         resumed=STATUS=='game'
         STATUS='on'
@@ -164,14 +180,21 @@ def tick(w,game):
                 remote=None
     current,_=merged(chars,w)
     hour=datetime.now().replace(minute=0,second=0,microsecond=0).timestamp()
-    if now<hour+session['jitter']:return resumed
-    due=[(cid,key) for cid,c in current.items() for key in w.STORE_KEYS
-         if w.store_deadline(c['stores'].get(key))<=now]
-    if not due or now<session.get('scan_after',0):return resumed
+    deadlines = {(cid, key): w.store_deadline(c['stores'].get(key))
+                 for cid, c in current.items() for key in w.STORE_KEYS}
+    due = [pair for pair, end in deadlines.items() if end <= now]
+    first_due = now if due else min(deadlines.values(), default=now+3600)
+    rotation_start = datetime.fromtimestamp(first_due).replace(minute=0,second=0,microsecond=0).timestamp()
+    with LOCK:
+        check()
+        NEXT_SCAN = max(first_due, rotation_start+session['jitter'], session.get('scan_after',0))
+    if now < NEXT_SCAN or not due:
+        return resumed
     with LOCK:
         check()
         session['scan_after']=now+300
         persist()
+        PROGRESS = {'done': 0, 'total': len(due)}
     if remote is None:remote=verify(access)
     names=w.load_json_safe(w.DUMP_DB_PATH).get('items',{})
     changes=[]
@@ -185,6 +208,9 @@ def tick(w,game):
         store=decode(key,result,names)
         if w.store_deadline(store)<=time.time():raise Stop('wait')
         changes.append((cid,key,store))
+        with LOCK:
+            check()
+            PROGRESS['done'] = len(changes)
         time.sleep(.25)
     if game(w.load_json_safe(w.SNAPSHOT_PATH))['game_running'] is not False:raise Stop('game')
     with LOCK:
@@ -192,12 +218,17 @@ def tick(w,game):
         if w.profile_members(w.roster_snapshot(w.load_json_safe(w.SNAPSHOT_PATH)))!=session['members']:raise Stop('blocked')
         for cid,key,s in changes:session['stores'].setdefault(cid,{})[key]=s
         session['scan_after']=time.time()+300
+        for cid,key,store in changes:
+            deadlines[cid,key] = w.store_deadline(store)
+        next_due = max(time.time(), min(deadlines.values()))
+        next_hour = datetime.fromtimestamp(next_due).replace(minute=0,second=0,microsecond=0).timestamp()
+        NEXT_SCAN = max(session['scan_after'], next_due, next_hour+session['jitter'])
         session['retry']=0
         persist()
         return True
 
 def step(w,game):
-    global STATUS,NEXT
+    global STATUS,NEXT,PROGRESS,NEXT_SCAN
     active=SESSION
     try:return tick(w,game)
     except Exception as exc:
@@ -214,10 +245,16 @@ def step(w,game):
                 active['retry']=NEXT
                 persist()
             return code in ('blocked','expired','game')
+    finally:
+        with LOCK:
+            PROGRESS = None
+            if SESSION is None or STATUS in ('blocked', 'expired', 'game'):
+                NEXT_SCAN = None
 
 def monitor(state,w,game):
     while True:
-        time.sleep(3)
+        WAKE.wait(3)
+        WAKE.clear()
         try:
             if SESSION and step(w,game):
                 with state.run_lock:w.run_watch(silent_toast=True,automatic=STATUS=='on')

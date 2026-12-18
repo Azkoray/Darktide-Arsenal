@@ -196,6 +196,17 @@ Karakter seçimine geç|Open character selection
 İlk eşitleme bekleniyor|Waiting for first sync
 Kurulum dosyaları bulundu|Installation files found
 Yeni mağaza verisi bekleniyor|Waiting for new offers
+Sunucuya yük binmemesi için Atoma, saat başından sonra yaklaşık 5 dakika içinde taramaya başlar. Sadece süresi dolan mağazaları sırayla kontrol eder.|Atoma starts within about five minutes of the hourly reset to spread out server requests. It checks only expired stores, one at a time.
+Atoma oturumu nasıl bağlanır?|How to connect your Atoma session
+Önce oyunu açıp karakterlerini eşitle. Ardından oyunu kapat.|Launch Darktide and sync your characters first. Then close the game.
+Resmî Atoma sayfasını aç|Open the official Atoma site
+ve hesabına giriş yap.|and sign in to your account.
+Atoma sekmesinin geliştirici araçlarında Uygulama veya Depolama bölümünü aç. Yerel Depolama altında Atoma alanını seç ve user kaydının değerini kopyala.|In the Atoma tab, open Developer Tools and select Application or Storage. Under Local Storage, choose Atoma and copy the value of the user entry.
+Değeri yalnızca aşağıdaki alana yapıştırıp bağlantıyı etkinleştir. Panonu ardından temizle.|Paste it only into the field below and enable the connection. Clear your clipboard afterwards.
+Envanterde toplam kaç adet olsun?|Total to own
+Sahip olduğun uygun Curio’lar bu toplama dahildir.|Matching Curios you already own count toward this total.
+Armoury yenileniyor · Melk teklifleri güncel|Armoury is refreshing · Melk offers are current
+Bazı mağazalar yenileniyor · Geçerliliği süren teklifler gösteriliyor|Some stores are refreshing · Showing offers that are still valid
 Dışa aktar|Export
 İçe aktar|Import
 Kişisel notlar hariç aktarıldı|Exported without personal notes
@@ -203,6 +214,9 @@ Geçersiz hedef listesi|Invalid target list
 Yeni hedef yok|No new targets
 Bakiyeler|Balances
 Ses ayarları|Sound settings
+Bildirim ayarları|Notification settings
+Rotasyonu • Yenilenmeye|rotation • Resets in
+Yerel Armoury sesi bulunamadı.|Local Armoury sound unavailable.
 Mağaza bildirim sesi|Shop alert sound
 Görsel mağaza bildirimleri|Visual shop alerts
 Maksimum +3 Stamina|Max +3 Stamina

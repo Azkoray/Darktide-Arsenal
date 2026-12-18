@@ -34,8 +34,20 @@ Open Manage Arsenal.cmd for repair, removal, an optional desktop shortcut
 or a local diagnostics file. No report is sent. A shortcut points to this
 folder. Recreate it if you move the EXE. Arsenal setup messages and this guide are in English.
 
+TIME FORMAT
+Open the language menu and select 12 h or 24 h. This changes the display
+format, and is saved in your browser.
+
+NOTIFICATIONS
+Use the bell in the dashboard to adjust visual alerts and sound independently.
+Clicking, filtering, and selecting offers are silent. The optional Armoury
+sound plays through Windows when a shop alert is due. To use your own local
+copy, place armoury-notification.mp3 in %LOCALAPPDATA%\DarktideArsenal and
+reload the panel. This audio file is not part of the package.
+
 OPTIONAL ATOMA ACCESS (off by default)
-After one game sync, open Game mod > Atoma. Enable only with your own valid
+After one game sync, open Atoma next to Buy Me a Coffee for setup instructions.
+Enable only with your own valid
 Atoma session JSON (Sub, AccessToken and optional RefreshToken). This is an
 advanced option. No account password, browser access or sign-in helper.
 Fatshark does not support third-party session use. Treat it as a password.
