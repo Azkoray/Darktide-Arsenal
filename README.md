@@ -4,6 +4,8 @@
 
 # Darktide Arsenal
 
+[Nexus Mods](https://www.nexusmods.com/warhammer40kdarktide/mods/1842)
+
 A local browser dashboard and bundled DMF mod (**AccountTracker**) for *Warhammer 40,000: Darktide* on Windows x64. It tracks Brunt's Armoury and Sire Melk offers against your saved inventory and per-character targets, highlights God Roll thresholds, and notifies you when matching items appear.
 
 No Python installation, external server, or account sign-in is required for normal use. Everything runs locally on your PC at http://127.0.0.1:47891/.
