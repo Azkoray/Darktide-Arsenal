@@ -22,7 +22,7 @@ from weapon_rules import eligible_weapon, same_variant, comparison, resolve, che
 def resource(name):
     return (Path(BASE_DIR) / name).read_text(encoding="utf8")
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 LOCALES = ("de","fr","ru","zh","es","pt-BR","pl","ja","ko","it")
 
 def locale_data():
@@ -345,6 +345,32 @@ def roster_snapshot(snap, state=None):
             return {}
         return in_character_order({k: chars[k] for k in ids}, snap)
     return chars
+
+
+def game_item_names(snapshot):
+    """Use only unambiguous ID/name pairs reported by the game mod."""
+    candidates = {}
+    def valid_name(key, name):
+        if not isinstance(key, str) or not key.startswith(("content/items/weapons/player/melee/", "content/items/weapons/player/ranged/", "content/items/gadgets/")) or not isinstance(name, str):
+            return False
+        low = name.strip().lower()
+        return bool(low and low != "-" and "<unlocalized" not in low and "n/a" not in low and "loc_" not in low and not re.fullmatch(r"defensive gadget \d+", low))
+    catalog = snapshot.get("item_names") or {}
+    if isinstance(catalog, dict):
+        for key, name in catalog.items():
+            if valid_name(key, name):
+                candidates.setdefault(key, set()).add(name)
+    for char in (snapshot.get("characters") or {}).values():
+        for store in (char.get("stores") or {}).values():
+            if not isinstance(store, dict):
+                continue
+            for item in store.get("gems") or []:
+                if not isinstance(item, dict):
+                    continue
+                key, name = item.get("item_id"), item.get("name")
+                if valid_name(key, name):
+                    candidates.setdefault(key, set()).add(name)
+    return {key: next(iter(names)) for key, names in candidates.items() if len(names) == 1}
 
 
 def offer_key(cid, store, deadline, gem, occurrences):
@@ -3525,6 +3551,7 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
     primary_inventory = bool(snap)
     if not snap:
         snap = load_json_safe(SNAPSHOT_PATH, fallback_bak=True)
+    observed_names = game_item_names(snap)
     state = load_json_safe(STATE_PATH)
 
     now = datetime.now()
@@ -3654,6 +3681,13 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
             for g, is_new in zip(sdata.get("gems") or [], badges):
                 gtype = g.get("type")
                 name = str(g.get("name") or "")
+                if gtype == "CURIO" and re.fullmatch(r"Defensive Gadget \d+", name, re.I):
+                    name = "Curio"
+                item_path = str(g.get("item_id") or "")
+                inferred_weapon_type = g.get("weapon_type") or (
+                    "WEAPON_MELEE" if item_path.startswith("content/items/weapons/player/melee/") else
+                    "WEAPON_RANGED" if item_path.startswith("content/items/weapons/player/ranged/") else ""
+                )
                 price_str = format_price(g.get("price"), g.get("currency"), store_key)
                 missing_amount = missing_funds(g.get("price"),g.get("currency"),store_key,wallets)
                 cost_info = dict(offer_key=offer_key(c["character_id"], store_key, deadline, g, occurrences),
@@ -3662,6 +3696,7 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
                                  shortfall=format_price(missing_amount,g.get("currency"),store_key) if missing_amount else "")
 
                 if gtype == "CURIO":
+                    name = observed_names.get(g.get("item_id"), name)
                     ms = str(g.get("main_stat") or "")
                     pwr = int(g.get("power") or 0)
                     stat_str = format_short_stat(ms, pwr)
@@ -3709,8 +3744,8 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
                     item_id = g.get("item_id") or ""
                     low = min(stats, key=lambda x:x["max"])
                     items_out.append(dict(store_short=store_short, kind="Silah", arch=arch,
-                        item_id=item_id, name=dump_db.get("items",{}).get(item_id,name),
-                        weapon_type=g.get("weapon_type",""), stat=f"{low.get('name') or '—'} {low['max']}%",
+                        item_id=item_id, name=observed_names.get(item_id, dump_db.get("items",{}).get(item_id,name)),
+                        weapon_type=inferred_weapon_type, stat=f"{low.get('name') or '—'} {low['max']}%",
                         stats=stats, compare=comparison(name,item_id,stats,inv_w) if all(s.get("name") for s in stats) else {}, price=price_str, **cost_info, tier="dim", note="—", stars=0, star_str="", star_title="",
                         perks=g.get("perks") or [], blessings=g.get("blessings") or [], rarity=g.get("rarity") or 0,
                         total_potential=sum(x["max"] for x in stats), base_level=g.get("base_level") or 0,
@@ -3763,8 +3798,8 @@ def _run_watch_unlocked(force_web=False, open_browser=False, test_toast=False, s
                         "compare": owned_caps, "upgrade": upgrade,
                         "arch": arch, "mark": extract_mark(name), "dump": ds,
                         "pattern": family["patterns"][0] if family else "",
-                        "weapon_type": g.get("weapon_type", ""),
-                        "name": name,
+                        "weapon_type": inferred_weapon_type,
+                        "name": observed_names.get(item_id, name),
                         "stat": stat_str,
                         "price": price_str, **cost_info,
                         "tier": tier,

@@ -23,7 +23,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def request(url,key):
     if not (url==AUTH_REFRESH_URL or url.startswith(API_BASE+'/web/') or url.startswith(API_BASE+'/store/')):
         raise Stop('blocked')
-    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+key,'Accept':'application/json','User-Agent':'Darktide-Arsenal/1.0.0'})
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+key,'Accept':'application/json','User-Agent':'Darktide-Arsenal/1.0.1'})
     try:
         with urllib.request.build_opener(NoRedirect).open(req,timeout=12) as resp:
             raw=resp.read(4194305)

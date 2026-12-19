@@ -12,6 +12,8 @@ No Python installation, external server, or account sign-in is required for norm
   <img src="docs/media/shot_01_main_dashboard.png" alt="Darktide Arsenal Dashboard" width="880" />
 </p>
 
+Game item names are synchronized from the game catalog; unlocalized technical entries are excluded.
+
 ## What It Does
 
 - **Live Store & Inventory Sync:** Reads character inventory and store stock directly through the bundled **AccountTracker** DMF mod while at character selection or in the Mourningstar.
@@ -39,7 +41,7 @@ No Python installation, external server, or account sign-in is required for norm
 
 ## Install (Prebuilt Release)
 
-1. Close Darktide and download Darktide-Arsenal-1.0.0-Win64.zip from [Releases](../../releases).
+1. Close Darktide and download Darktide-Arsenal-1.0.1-Win64.zip from [Releases](../../releases).
 2. Extract the ZIP anywhere outside the game folder and double-click Darktide Arsenal.exe.
 3. Confirm your Darktide folder when prompted (the folder containing binaries and mods). Arsenal installs the bundled AccountTracker mod and backs up your original load order to mods/mod_load_order.before-arsenal.bak.
 4. Start Darktide and wait at character selection for the first sync. The dashboard opens in your default browser.
@@ -65,14 +67,14 @@ Choose a 12-hour or 24-hour clock in the language menu. The bell controls visual
 Tested on Windows x64 with Python 3.11 and PyInstaller 6.x (see BUILD.txt for details):
 
 ~~~powershell
-python -m PyInstaller --onefile --windowed --noupx --name "Darktide Arsenal" --icon arsenal.ico --add-data "assets/*.jpg;assets" --add-data "mods;mods" --add-data "actions.js;." --add-data "language.js;." --add-data "language.html;." --add-data "en.txt;." --add-data "locale-*.json;." --add-data "dump_db.json;." portable.py
+python -m PyInstaller --onefile --windowed --noupx --version-file arsenal-version.txt --name "Darktide Arsenal" --icon arsenal.ico --add-data "assets/*.jpg;assets" --add-data "mods;mods" --add-data "actions.js;." --add-data "language.js;." --add-data "language.html;." --add-data "en.txt;." --add-data "locale-*.json;." --add-data "dump_db.json;." portable.py
 ~~~
 
-## Release Verification (v1.0.0 SHA-256)
+## Release Verification (v1.0.1 SHA-256)
 
 ~~~text
-Darktide-Arsenal-1.0.0-Win64.zip : b21f681c9a653118f4e9ab7c3df84dc9f35b5c5ba7bbe501ff88b40e8055ae40
-Darktide Arsenal.exe             : f301d8de5d856aba8ab09e00a9efb8919b6d1a7f46efff7c1426265c284c0027
+Darktide-Arsenal-1.0.1-Win64.zip : bff0f9d7c3d18d2317c29df32e1fe060aaf7d53a99a5837898c83d23dfd861c9
+Darktide Arsenal.exe             : 5fbee9b0e0db506e38bee55f72407e15735d6ea331cebc83622e49c451383c8c
 ~~~
 
 ## License

@@ -332,12 +332,15 @@ def decode(store_label,sdata,names):
         disp_name = names.get(item_id) or _pretty_item_name(item_id, master_items, loc_dict)
 
         if desc.get("type") == "gadget":
+            if item_id not in names and re.fullmatch(r"defensive_gadget_\d+", item_id.rsplit("/", 1)[-1]):
+                disp_name = "Curio"
             base_lvl = int(ov.get("baseItemLevel") or ov.get("itemLevel") or 0)
             ms = _extract_curio_main_stat(ov)
             c_perks, _ = _extract_perks_and_blessings(ov, loc_dict, is_curio=True)
             gems.append({
                 "store": store_label,
                 "type": "CURIO",
+                "item_id": item_id,
                 "name": disp_name,
                 "power": base_lvl,
                 "main_stat": ms,
@@ -373,7 +376,10 @@ def decode(store_label,sdata,names):
                     "store": store_label,
                     "type": "GOD_ROLL" if god_roll else "WEAPON",
                     "item_id": item_id,
-                    "weapon_type": (master_items.get(item_id) or {}).get("item_type", ""),
+                    "weapon_type": (master_items.get(item_id) or {}).get("item_type", "") or (
+                        "WEAPON_MELEE" if item_id.startswith("content/items/weapons/player/melee/") else
+                        "WEAPON_RANGED" if item_id.startswith("content/items/weapons/player/ranged/") else ""
+                    ),
                     "name": disp_name,
                     "dump_stat": dump_item["name"],
                     "dump_val": dump_item["max"],

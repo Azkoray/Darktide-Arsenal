@@ -193,9 +193,37 @@ local function _load_snapshot()
 	return _snapshot
 end
 
+local _catalog_captured = false
+local function _capture_item_catalog(snap)
+	if _catalog_captured or type(MasterItems.get_cached) ~= "function" then return end
+	local ok, cache = pcall(MasterItems.get_cached)
+	if not ok or type(cache) ~= "table" then return end
+	local names, count = {}, 0
+	for id, item in pairs(cache) do
+		if type(id) == "string" and type(item) == "table" and
+			(id:find("content/items/weapons/player/melee/", 1, true) == 1 or id:find("content/items/weapons/player/ranged/", 1, true) == 1 or id:find("content/items/gadgets/", 1, true) == 1) and
+			(item.item_type == "WEAPON_MELEE" or item.item_type == "WEAPON_RANGED" or item.item_type == "GADGET") then
+			local tail = id:match("([^/]+)$") or ""
+			if not tail:match("^bot_") and not tail:match("^test_") then
+				local named, name = pcall(Items.display_name, item)
+				if named and type(name) == "string" then
+					name = _strip_markup(name)
+					local lower = name:lower()
+					if name ~= "" and name ~= "-" and not lower:find("n/a", 1, true) and not lower:find("loc_", 1, true) and not lower:find("<unlocalized", 1, true) then
+						names[id] = name
+						count = count + 1
+					end
+				end
+			end
+		end
+	end
+	if count > 0 then snap.item_names = names; _catalog_captured = true end
+end
+
 local function _save_snapshot()
 	if not _io or not _io.open then return false end
 	local snap = _load_snapshot()
+	pcall(_capture_item_catalog, snap)
 	snap.updated_at = _now_str()
 	local ok_enc, json_str = pcall(_json_encode, snap)
 	if not ok_enc or type(json_str) ~= "string" or json_str == "" then return false end
@@ -646,6 +674,7 @@ local function _extract_store_gems(offers, store_label)
 				gems[#gems + 1] = {
 					store = store_label,
 					type = "CURIO",
+					item_id = offer.description and offer.description.id or nil,
 					name = parsed.name,
 					power = parsed.power,
 					perks = parsed.perks, rarity = parsed.rarity,

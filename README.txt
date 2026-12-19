@@ -1,4 +1,4 @@
-DARKTIDE ARSENAL   |   Windows x64   |   v1.0.0
+DARKTIDE ARSENAL   |   Windows x64   |   v1.0.1
 
 1. Install and enable Darktide Mod Loader and Darktide Mod Framework (DMF).
    Loader   https://www.nexusmods.com/warhammer40kdarktide/mods/19
