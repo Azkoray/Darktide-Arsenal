@@ -9,7 +9,7 @@ A local browser dashboard and bundled DMF mod (**AccountTracker**) for *Warhamme
 No Python installation, external server, or account sign-in is required for normal use. Everything runs locally on your PC at http://127.0.0.1:47891/.
 
 <p align="center">
-  <img src="docs/media/shot_01_main_dashboard.png" alt="Darktide Arsenal Dashboard" width="880" />
+  <img src="docs/media/shot_01_main_dashboard_v101.jpg" alt="Darktide Arsenal Dashboard" width="880" />
 </p>
 
 Game item names are synchronized from the game catalog; unlocalized technical entries are excluded.
@@ -26,9 +26,9 @@ Game item names are synchronized from the game catalog; unlocalized technical en
 <summary>More Screenshots (Targets, Sync Summary, 12 Languages)</summary>
 
 <p align="center">
-  <img src="docs/media/shot_02_manage_targets.png" alt="Manage Item Targets" width="820" /><br/>
-  <img src="docs/media/shot_03_sync_status.png" alt="Sync Status Summary" width="820" /><br/>
-  <img src="docs/media/shot_04_languages_all_items.png" alt="12 Languages and All Items View" width="820" />
+  <img src="docs/media/shot_02_manage_targets_v101.jpg" alt="Manage Item Targets" width="820" /><br/>
+  <img src="docs/media/shot_03_sync_status_v101.jpg" alt="Sync Status Summary" width="820" /><br/>
+  <img src="docs/media/shot_04_languages_clock_v101.jpg" alt="12 Languages and Clock Format" width="820" />
 </p>
 
 </details>
